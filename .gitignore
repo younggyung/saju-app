@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+
+# Expo / build output
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# native (prebuild)
+/ios
+/android
+
+# env & secrets
+.env*
+!.env.example
+*.pem
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Vercel
+.vercel
+
+# test / coverage
+coverage/
+
+# logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# Excel temp/lock files
+~$*.xlsx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

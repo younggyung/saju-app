@@ -1,0 +1,573 @@
+{
+  "version": "2026-12-02T08:27:21.334Z",
+  "themes": [
+    {
+      "theme_id": "mental",
+      "name": "멘탈력",
+      "emoji": "🧠",
+      "group": "main",
+      "adult": false,
+      "order": 1,
+      "grades": [
+        {
+          "grade": "S",
+          "min_score": 90,
+          "max_score": 100,
+          "title": "강철멘탈",
+          "oneliner": "멘탈이 아니라 방탄유리예요.",
+          "description": "일간이 단단하고 받쳐주는 기운이 많아 웬만한 일엔 흔들리지 않아요. 남들 멘붕할 때 혼자 점심 메뉴 고민하는 타입."
+        },
+        {
+          "grade": "A",
+          "min_score": 75,
+          "max_score": 89,
+          "title": "회복탄력 장인",
+          "oneliner": "흔들려도 자고 나면 리셋.",
+          "description": "상처는 받지만 회복이 빨라요. 웬만한 일은 잠 한숨, 맛있는 거 한 끼면 해결돼요."
+        },
+        {
+          "grade": "B",
+          "min_score": 55,
+          "max_score": 74,
+          "title": "평균 멘탈",
+          "oneliner": "멘탈 보통, 단 월요일 제외.",
+          "description": "대체로 괜찮지만 쌓아두다 한 번에 터지는 편이에요. 중간중간 환기가 필요해요."
+        },
+        {
+          "grade": "C",
+          "min_score": 35,
+          "max_score": 54,
+          "title": "유리멘탈 주의보",
+          "oneliner": "카톡 '1' 하나에 하루 기분이 좌우돼요.",
+          "description": "주변 기운에 영향을 많이 받아요. 대신 남의 감정을 누구보다 빨리 알아채는 공감 능력자예요."
+        },
+        {
+          "grade": "D",
+          "min_score": 0,
+          "max_score": 34,
+          "title": "두부멘탈",
+          "oneliner": "살살 다뤄주세요, 파손 주의.",
+          "description": "예민한 만큼 섬세해요. 혼자 충전하는 시간이 꼭 필요한 타입이에요."
+        }
+      ],
+      "weights": {
+        "day_master_strength": 3,
+        "bigyeop": 1,
+        "jeongin": 1,
+        "pyeonin": 0.5,
+        "chung": -1.5
+      }
+    },
+    {
+      "theme_id": "inbok",
+      "name": "인복",
+      "emoji": "🤝",
+      "group": "main",
+      "adult": false,
+      "order": 2,
+      "grades": [
+        {
+          "grade": "S",
+          "min_score": 90,
+          "max_score": 100,
+          "title": "인간 로또",
+          "oneliner": "가는 곳마다 귀인이 대기 중.",
+          "description": "귀인의 기운과 인성이 받쳐줘서 위기 때마다 꼭 누군가 손을 내밀어줘요. 전생에 나라를 구했을지도."
+        },
+        {
+          "grade": "A",
+          "min_score": 75,
+          "max_score": 89,
+          "title": "든든한 빽 보유",
+          "oneliner": "결정적 순간에 누가 꼭 나타나요.",
+          "description": "평소엔 몰라도 중요한 순간마다 도와주는 사람이 있어요. 인맥 관리만 잘하면 복이 배가 돼요."
+        },
+        {
+          "grade": "B",
+          "min_score": 55,
+          "max_score": 74,
+          "title": "주고받는 인연",
+          "oneliner": "준 만큼 돌아오는 정직한 인복.",
+          "description": "내가 먼저 베풀면 그만큼 돌아와요. 관계의 저울이 공평한 타입이에요."
+        },
+        {
+          "grade": "C",
+          "min_score": 35,
+          "max_score": 54,
+          "title": "자수성가형",
+          "oneliner": "내 편은 내가 만든다.",
+          "description": "도움받기보다 스스로 해결하는 게 익숙해요. 대신 한번 맺은 인연은 오래가요."
+        },
+        {
+          "grade": "D",
+          "min_score": 0,
+          "max_score": 34,
+          "title": "솔로 플레이어",
+          "oneliner": "혼자서도 잘해요, 진짜로.",
+          "description": "남에게 기대기 어려운 만큼 독립심이 강해요. 사람보다 실력이 빽이에요."
+        }
+      ],
+      "weights": {
+        "jeongin": 2,
+        "jeonggwan": 1.5,
+        "cheoneul": 3,
+        "hap": 0.5
+      }
+    },
+    {
+      "theme_id": "money",
+      "name": "돈복",
+      "emoji": "💰",
+      "group": "main",
+      "adult": false,
+      "order": 3,
+      "grades": [
+        {
+          "grade": "S",
+          "min_score": 90,
+          "max_score": 100,
+          "title": "걸어다니는 ATM",
+          "oneliner": "돈이 알아서 찾아오는 체질.",
+          "description": "재물의 기운이 튼튼하고 재능이 돈으로 바뀌는 구조예요. 손대는 일마다 돈 냄새가 나요."
+        },
+        {
+          "grade": "A",
+          "min_score": 75,
+          "max_score": 89,
+          "title": "알뜰 부자",
+          "oneliner": "모으는 재주에 불리는 감각까지.",
+          "description": "큰돈이 한 번에 오진 않아도 차곡차곡 쌓이는 타입이에요. 시간이 내 편이에요."
+        },
+        {
+          "grade": "B",
+          "min_score": 55,
+          "max_score": 74,
+          "title": "월급 수호자",
+          "oneliner": "들어온 만큼은 지켜내요.",
+          "description": "대박은 없어도 쪽박도 없어요. 안정적인 흐름이 강점이에요."
+        },
+        {
+          "grade": "C",
+          "min_score": 35,
+          "max_score": 54,
+          "title": "텅장 위험군",
+          "oneliner": "통장은 돈이 스쳐 가는 정거장.",
+          "description": "버는 만큼 나가는 흐름이에요. 월급날 바로 빠져나가는 자동이체 저축이 답이에요."
+        },
+        {
+          "grade": "D",
+          "min_score": 0,
+          "max_score": 34,
+          "title": "시발비용 전문가",
+          "oneliner": "스트레스 = 결제 버튼.",
+          "description": "돈보다 경험에 쓰는 체질이에요. 지갑 열기 전에 장바구니에 하루 묵혀두기 추천."
+        }
+      ],
+      "weights": {
+        "jeongjae": 2,
+        "pyeonjae": 2,
+        "siksang_saengjae": 3,
+        "bigyeop": -1
+      }
+    },
+    {
+      "theme_id": "love",
+      "name": "연애력",
+      "emoji": "💘",
+      "group": "main",
+      "adult": false,
+      "order": 4,
+      "grades": [
+        {
+          "grade": "S",
+          "min_score": 90,
+          "max_score": 100,
+          "title": "걸어다니는 도화살",
+          "oneliner": "가만히 있어도 연락이 와요.",
+          "description": "타고난 매력의 기운이 강해서 본인만 모르게 인기가 많아요. 고르는 게 고민인 타입."
+        },
+        {
+          "grade": "A",
+          "min_score": 75,
+          "max_score": 89,
+          "title": "밀당 고수",
+          "oneliner": "당길 때와 놓을 때를 아는 사람.",
+          "description": "연애 감각이 좋아서 관계를 주도해요. 썸은 길게, 연애는 확실하게."
+        },
+        {
+          "grade": "B",
+          "min_score": 55,
+          "max_score": 74,
+          "title": "스며드는 매력",
+          "oneliner": "첫인상보다 두 번째 만남이 강해요.",
+          "description": "알면 알수록 빠지게 되는 타입이에요. 첫 만남에서 포기하지 마세요."
+        },
+        {
+          "grade": "C",
+          "min_score": 35,
+          "max_score": 54,
+          "title": "철벽 수비수",
+          "oneliner": "관심 있어도 티가 안 나는 게 문제.",
+          "description": "마음은 있는데 표현이 서툴러요. 먼저 웃어주기만 해도 확률이 두 배."
+        },
+        {
+          "grade": "D",
+          "min_score": 0,
+          "max_score": 34,
+          "title": "연애세포 휴면 중",
+          "oneliner": "깨우면 일어나긴 해요.",
+          "description": "지금은 연애보다 내 삶이 더 재밌는 시기예요. 때가 오면 한 번에 깊게 빠지는 타입."
+        }
+      ],
+      "weights": {
+        "dohwa": 3,
+        "hongyeom": 2,
+        "spouse_star": 1.5,
+        "hap": 0.5
+      }
+    },
+    {
+      "theme_id": "work",
+      "name": "일잘러력",
+      "emoji": "💼",
+      "group": "main",
+      "adult": false,
+      "order": 5,
+      "grades": [
+        {
+          "grade": "S",
+          "min_score": 90,
+          "max_score": 100,
+          "title": "육각형 일잘러",
+          "oneliner": "회사가 놓치면 안 되는 사람.",
+          "description": "책임감과 실행력이 함께 받쳐주는 구조예요. 어디서든 에이스 소리 들어요."
+        },
+        {
+          "grade": "A",
+          "min_score": 75,
+          "max_score": 89,
+          "title": "믿고 맡기는 에이스",
+          "oneliner": "맡기면 기대 이상으로 돌려줘요.",
+          "description": "꼼꼼함과 센스를 다 갖췄어요. 일복도 많은 게 함정."
+        },
+        {
+          "grade": "B",
+          "min_score": 55,
+          "max_score": 74,
+          "title": "1인분 확실",
+          "oneliner": "칼퇴할 자격이 있는 사람.",
+          "description": "맡은 일은 깔끔하게 끝내요. 워라밸 지키는 현명한 일잘러."
+        },
+        {
+          "grade": "C",
+          "min_score": 35,
+          "max_score": 54,
+          "title": "몰입형",
+          "oneliner": "꽂히면 천재, 아니면 딴생각.",
+          "description": "관심사에 따라 성과 편차가 커요. 좋아하는 일을 찾으면 판이 바뀌어요."
+        },
+        {
+          "grade": "D",
+          "min_score": 0,
+          "max_score": 34,
+          "title": "자유로운 영혼",
+          "oneliner": "회사보다 내 일이 맞는 사람.",
+          "description": "조직의 규칙과는 잘 안 맞아요. 프리랜서나 창업 기질이 숨어 있어요."
+        }
+      ],
+      "weights": {
+        "jeonggwan": 2,
+        "siksin": 1.5,
+        "gwanin_saengsaeng": 3,
+        "pyeongwan": 0.5
+      }
+    },
+    {
+      "theme_id": "insa",
+      "name": "인싸력",
+      "emoji": "🎉",
+      "group": "main",
+      "adult": false,
+      "order": 6,
+      "grades": [
+        {
+          "grade": "S",
+          "min_score": 90,
+          "max_score": 100,
+          "title": "핵인싸",
+          "oneliner": "등장하면 분위기가 바뀌어요.",
+          "description": "표현력과 친화력이 모두 강해요. 처음 본 사람과도 10분이면 친구."
+        },
+        {
+          "grade": "A",
+          "min_score": 75,
+          "max_score": 89,
+          "title": "분위기 메이커",
+          "oneliner": "죽은 단톡방도 살려내요.",
+          "description": "모임마다 꼭 불리는 사람이에요. 다만 가끔은 혼자 쉬는 시간도 챙기세요."
+        },
+        {
+          "grade": "B",
+          "min_score": 55,
+          "max_score": 74,
+          "title": "선택적 인싸",
+          "oneliner": "친한 사람 앞에서만 텐션 MAX.",
+          "description": "낯은 가리지만 마음 열면 누구보다 웃겨요. 반전 매력 담당."
+        },
+        {
+          "grade": "C",
+          "min_score": 35,
+          "max_score": 54,
+          "title": "소수정예",
+          "oneliner": "친구는 적어도 다 찐친.",
+          "description": "넓은 관계보다 깊은 관계를 좋아해요. 의리 하나는 최고."
+        },
+        {
+          "grade": "D",
+          "min_score": 0,
+          "max_score": 34,
+          "title": "프로 집순이·집돌이",
+          "oneliner": "약속 취소 문자에 행복해져요.",
+          "description": "혼자 있을 때 에너지가 차는 타입이에요. 이불 속이 제일 안전해요."
+        }
+      ],
+      "weights": {
+        "siksin": 1.5,
+        "sanggwan": 1.5,
+        "bigyeop": 1,
+        "dohwa": 1.5
+      }
+    },
+    {
+      "theme_id": "pervert",
+      "name": "변태력",
+      "emoji": "😈",
+      "group": "bonus",
+      "adult": true,
+      "order": 7,
+      "grades": [
+        {
+          "grade": "S",
+          "min_score": 90,
+          "max_score": 100,
+          "title": "19금 필터 해제",
+          "oneliner": "걸어 다니는 19금 필터 해제 버튼.",
+          "description": "도화·홍염에 대담한 상관까지 겹쳐 끼가 넘쳐요. 당신의 검색 기록은 국가기밀급."
+        },
+        {
+          "grade": "A",
+          "min_score": 75,
+          "max_score": 89,
+          "title": "낮저밤이",
+          "oneliner": "낮엔 사회인, 밤엔 다른 사람.",
+          "description": "겉으론 멀쩡한데 분위기만 잡히면 숨겨둔 면이 나와요. 반전의 정석."
+        },
+        {
+          "grade": "B",
+          "min_score": 55,
+          "max_score": 74,
+          "title": "리드 당하는 반전형",
+          "oneliner": "상대가 리드하면 의외로 잘 따라가요.",
+          "description": "먼저 나서진 않지만 거절도 안 해요. 열린 마음의 소유자."
+        },
+        {
+          "grade": "C",
+          "min_score": 35,
+          "max_score": 54,
+          "title": "분위기 타는 타입",
+          "oneliner": "\"불 끌까?\"까지는 말할 수 있어요.",
+          "description": "분위기와 술 한잔이 있어야 시동이 걸려요. 무드가 전부인 타입."
+        },
+        {
+          "grade": "D",
+          "min_score": 0,
+          "max_score": 34,
+          "title": "청정구역",
+          "oneliner": "손만 잡아도 혈압 상승.",
+          "description": "순수 그 자체예요. 이 결과 보고 얼굴 빨개졌다면 정답."
+        }
+      ],
+      "weights": {
+        "dohwa": 3,
+        "hongyeom": 3,
+        "sanggwan": 2,
+        "pyeonin": 1.5,
+        "siksin": 1,
+        "water_excess": 1.5,
+        "jeonggwan": -1.5
+      }
+    },
+    {
+      "theme_id": "yeokma",
+      "name": "역마력",
+      "emoji": "✈️",
+      "group": "bonus",
+      "adult": false,
+      "order": 8,
+      "grades": [
+        {
+          "grade": "S",
+          "min_score": 90,
+          "max_score": 100,
+          "title": "인간 캐리어",
+          "oneliner": "한곳에 3개월이면 몸이 근질근질.",
+          "description": "역마의 기운이 강해 이동과 변화 속에서 운이 열려요. 해외 생활도 잘 맞아요."
+        },
+        {
+          "grade": "A",
+          "min_score": 75,
+          "max_score": 89,
+          "title": "주말 탈출러",
+          "oneliner": "금요일 퇴근길에 이미 비행기표 검색 중.",
+          "description": "새로운 곳에서 에너지를 충전해요. 여행 계획이 곧 삶의 낙."
+        },
+        {
+          "grade": "B",
+          "min_score": 55,
+          "max_score": 74,
+          "title": "여행도 좋고 집도 좋아",
+          "oneliner": "떠나는 것도 좋지만 돌아오는 게 더 좋아요.",
+          "description": "적당히 나가고 적당히 쉬는 균형형이에요."
+        },
+        {
+          "grade": "C",
+          "min_score": 35,
+          "max_score": 54,
+          "title": "동네 탐험가",
+          "oneliner": "멀리보다 깊게, 동네 맛집은 내가 다 알아요.",
+          "description": "익숙한 곳에서 안정감을 느껴요. 단골집이 곧 내 영역."
+        },
+        {
+          "grade": "D",
+          "min_score": 0,
+          "max_score": 34,
+          "title": "붙박이장",
+          "oneliner": "이불 밖은 위험해.",
+          "description": "한자리에 뿌리내릴수록 운이 쌓이는 타입이에요. 집이 최고의 여행지."
+        }
+      ],
+      "weights": {
+        "yeokma_sal": 3,
+        "jisal": 1.5,
+        "chung": 1.5,
+        "sanggwan": 1,
+        "pyeonjae": 1
+      }
+    }
+  ],
+  "daily": [
+    {
+      "ten_god": "비견",
+      "keyword": "동료·협력",
+      "luck_score": 70,
+      "total": "나와 비슷한 사람과 엮이는 날. 손잡으면 두 배, 싸우면 반토막.",
+      "money": "더치페이가 정답인 날.",
+      "love": "친구 같은 편안함이 오늘의 매력 포인트.",
+      "work": "동료와 손발이 척척 맞아요."
+    },
+    {
+      "ten_god": "겁재",
+      "keyword": "승부욕·지출",
+      "luck_score": 55,
+      "total": "승부욕이 불타는 날. 단, 지갑은 단단히 잠그세요.",
+      "money": "충동구매 주의보 🚨",
+      "love": "괜한 질투로 오해 만들지 않기.",
+      "work": "혼자 밀어붙이면 되지만 팀플은 조심."
+    },
+    {
+      "ten_god": "식신",
+      "keyword": "여유·먹을복",
+      "luck_score": 85,
+      "total": "먹을 복 터지는 날. 여유롭게 즐기세요.",
+      "money": "쿠폰·이벤트 같은 소소한 행운.",
+      "love": "맛집 데이트 강추.",
+      "work": "아이디어가 술술 나와요."
+    },
+    {
+      "ten_god": "상관",
+      "keyword": "표현·말실수",
+      "luck_score": 65,
+      "total": "말빨이 서는 날. 대신 말실수는 조심.",
+      "money": "말로 버는 날, 협상에 유리해요.",
+      "love": "솔직함이 매력, 선은 지키기.",
+      "work": "윗사람과 부딪히지 않게 한 템포 쉬기."
+    },
+    {
+      "ten_god": "편재",
+      "keyword": "활동·횡재",
+      "luck_score": 90,
+      "total": "움직일수록 돈이 붙는 날.",
+      "money": "뜻밖의 수입을 기대해봐도 좋아요.",
+      "love": "새로운 만남 운 상승.",
+      "work": "외근·미팅에서 성과가 나요."
+    },
+    {
+      "ten_god": "정재",
+      "keyword": "안정·성실",
+      "luck_score": 80,
+      "total": "꾸준함이 보상받는 날.",
+      "money": "저축하고 가계부 정리하기 좋은 날.",
+      "love": "안정적인 관계에 확신이 생겨요.",
+      "work": "꼼꼼함이 인정받아요."
+    },
+    {
+      "ten_god": "편관",
+      "keyword": "압박·도전",
+      "luck_score": 50,
+      "total": "압박이 와도 버티면 성장하는 날.",
+      "money": "큰 지출 결정은 미뤄두기.",
+      "love": "오늘은 밀당보다 직진.",
+      "work": "급한 일이 몰릴 수 있어요."
+    },
+    {
+      "ten_god": "정관",
+      "keyword": "인정·원칙",
+      "luck_score": 85,
+      "total": "인정받는 날. 원칙대로 가면 이겨요.",
+      "money": "계획대로만 쓰면 문제없어요.",
+      "love": "진지한 대화를 나누기 좋은 날.",
+      "work": "평가·발표에 유리해요."
+    },
+    {
+      "ten_god": "편인",
+      "keyword": "직감·몰입",
+      "luck_score": 60,
+      "total": "생각이 많아지는 날. 직감을 믿어보세요.",
+      "money": "투자 판단은 내일로 미루기.",
+      "love": "혼자만의 시간이 필요할지도.",
+      "work": "기획·리서치에 몰입하기 좋아요."
+    },
+    {
+      "ten_god": "정인",
+      "keyword": "도움·배움",
+      "luck_score": 80,
+      "total": "도와주는 사람이 나타나는 날.",
+      "money": "선물이나 도움이 들어올 운.",
+      "love": "따뜻한 연락이 올지도 몰라요.",
+      "work": "배우고 공부하기 좋은 날."
+    }
+  ],
+  "factors": [
+    "day_master_strength",
+    "bigyeop",
+    "siksin",
+    "sanggwan",
+    "pyeonjae",
+    "jeongjae",
+    "pyeongwan",
+    "jeonggwan",
+    "pyeonin",
+    "jeongin",
+    "chung",
+    "hap",
+    "cheoneul",
+    "dohwa",
+    "hongyeom",
+    "yeokma_sal",
+    "jisal",
+    "spouse_star",
+    "siksang_saengjae",
+    "gwanin_saengsaeng",
+    "water_excess"
+  ]
+}

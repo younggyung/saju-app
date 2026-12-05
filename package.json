@@ -1,0 +1,28 @@
+{
+  "name": "saju-engine",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "content": "node scripts/build-content.mjs content/saju-content.xlsx src/content/content.json",
+    "calibrate": "tsx scripts/calibrate.ts",
+    "content:all": "npm run content && npm run calibrate",
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "manseryeok": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "xlsx": "^0.18.5",
+    "zod": "^4.6.7"
+  },
+  "type": "module"
+}
