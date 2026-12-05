@@ -40,3 +40,8 @@ yarn-error.*
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+
+# Metro / native
+.metro-health-check*
+.kotlin/
+*.orig.*
