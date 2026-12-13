@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="assets/mascot/default.webp" width="120" alt="먹물 정령" />
+  <img src="assets/mascot/happy.webp" width="120" alt="기뻐하는 먹물 정령" />
+  <img src="assets/mascot/surprised.webp" width="120" alt="놀란 먹물 정령" />
+  <img src="assets/mascot/sleepy.webp" width="120" alt="졸린 먹물 정령" />
+</p>
+
 # 사주 육각형
 
 > 내 사주를 6가지 테마 점수로 보여주는 2030 사주 입문자용 앱
@@ -12,6 +19,7 @@
 - **보너스 카드**: 역마력, 변태력 (19금 모드에서만 노출)
 - **오늘의 운세**: 오늘 일진이 내 일간에게 어떤 십신인지로 운세 선택
 - **태어난 시간 몰라도 OK**: 시주를 제외하고 계산, 결과에 정확도 안내 배지 표시
+- **마스코트 "먹물 정령"**: 붓끝에서 떨어진 먹물 한 방울이 살아난 정령. Blender 스크립트로 렌더링한 3D 캐릭터가 화면마다 표정을 바꿔 안내합니다
 
 ## 기술 스택
 
@@ -59,13 +67,15 @@ npm start          # Expo Go / 개발 빌드
 | `npm run lint` | 린트 |
 | `npm run build:web` | 웹 정적 빌드 (`dist/`) |
 | `npm run content:all` | 엑셀 → 콘텐츠 JSON + 백분위 재계산 |
+| `npm run mascot` | 마스코트 3D 렌더 (Blender 필요, 결과 이미지는 커밋되어 있음) |
 
 ## 프로젝트 구조
 
 ```
 content/            콘텐츠 원본 (엑셀)
-scripts/            콘텐츠 빌드 · 백분위 캘리브레이션
+scripts/            콘텐츠 빌드 · 백분위 캘리브레이션 · 마스코트 렌더
 src/app/            화면 (Expo Router)
+src/design/         디자인 시스템 (토큰, 공통 컴포넌트, 마스코트)
 src/engine/         사주 계산 엔진 (순수 TS, UI 의존 없음)
 src/content/        빌드된 콘텐츠 JSON과 단일 진입점
 docs/               엔진 문서, 의사결정 기록
@@ -75,7 +85,7 @@ docs/               엔진 문서, 의사결정 기록
 
 - [x] 사주 계산 엔진 · 콘텐츠 파이프라인
 - [x] Expo 프로젝트 세팅, CI
-- [ ] 디자인 시스템 (토큰 + 공통 컴포넌트)
+- [x] 디자인 시스템 (토큰 + 공통 컴포넌트), 3D 마스코트
 - [ ] 화면 5개: 온보딩 → 로딩 → 결과 → 테마 상세 → 설정, 오늘의 운세
 - [ ] 성능 측정 · 개선, 웹 데모 배포
 - [ ] 다국어 (ko / en), 인앱 결제 (샌드박스)
