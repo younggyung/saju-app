@@ -14,7 +14,8 @@
     "test": "vitest run",
     "content": "node scripts/build-content.mjs content/saju-content.xlsx src/content/content.json",
     "calibrate": "tsx scripts/calibrate.ts",
-    "content:all": "npm run content && npm run calibrate"
+    "content:all": "npm run content && npm run calibrate",
+    "mascot": "node scripts/mascot/render.mjs"
   },
   "dependencies": {
     "eslint-config-expo": "~58.0.4",

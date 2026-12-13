@@ -10,7 +10,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { MascotBody, MascotShadow, VIEWBOX } from './MascotArt';
+import { ASPECT, MascotBody, MascotShadow } from './MascotArt';
 import type { MascotMood } from './types';
 
 export type MascotProps = {
@@ -30,7 +30,7 @@ const MOOD_LABEL: Record<MascotMood, string> = {
 
 /**
  * 마스코트 "먹물 정령". 화면은 이 컴포넌트만 쓴다.
- * 그림 구현(MascotArt)은 교체 가능하게 분리해 둠 — 2.5D SVG → Blender 렌더 이미지 예정.
+ * 그림 구현(MascotArt)은 교체 가능하게 분리해 둠 — 2.5D SVG(PR #2) → Blender 3D 렌더 이미지(현재).
  */
 export function Mascot({ mood = 'default', size = 120, animated = true }: MascotProps) {
   const reduceMotion = useReducedMotion();
@@ -46,7 +46,7 @@ export function Mascot({ mood = 'default', size = 120, animated = true }: Mascot
     return () => cancelAnimation(float);
   }, [shouldAnimate, float]);
 
-  const height = (size * VIEWBOX.height) / VIEWBOX.width;
+  const height = size * ASPECT;
   const lift = size * 0.05;
 
   const bodyStyle = useAnimatedStyle(() => ({
@@ -71,10 +71,10 @@ export function Mascot({ mood = 'default', size = 120, animated = true }: Mascot
       style={{ width: size, height }}
     >
       <Animated.View style={[StyleSheet.absoluteFill, shadowStyle]}>
-        <MascotShadow />
+        <MascotShadow size={size} />
       </Animated.View>
       <Animated.View style={[StyleSheet.absoluteFill, bodyStyle]}>
-        <MascotBody mood={mood} />
+        <MascotBody mood={mood} size={size} />
       </Animated.View>
     </View>
   );
