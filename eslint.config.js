@@ -17,8 +17,8 @@ module.exports = defineConfig([
           paths: [
             {
               name: 'react-native',
-              importNames: ['Text', 'Button'],
-              message: "화면에서는 '@/design'의 Text / Button을 쓰세요.",
+              importNames: ['Text', 'Button', 'TextInput'],
+              message: "화면에서는 '@/design'의 Text / Button / TextField를 쓰세요.",
             },
           ],
         },
