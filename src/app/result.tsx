@@ -1,49 +1,72 @@
 import { Redirect, useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { calibration, content } from '@/content';
-import { Badge, Button, Card, Mascot, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
+import { Badge, Button, Card, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
 import { analyze, type ThemeResult } from '@/engine';
 import { useProfile } from '@/features/profile/ProfileContext';
-import { HexagonChart } from '@/features/result/HexagonChart';
 import { rankLabel } from '@/features/result/format';
+import { SHARE_CARD_PADDING, ShareCard } from '@/features/share/ShareCard';
+import { appUrl, shareResult, type ShareOutcome } from '@/features/share/shareResult';
+import { shareText } from '@/features/share/text';
 
 const MAX_WIDTH = 480;
 const PAD = space.xl;
-const CARD_PAD = space.lg; // 그래프 카드의 padding="lg"와 같아야 그래프 폭이 맞는다
+
+const SHARE_NOTICE: Partial<Record<ShareOutcome, string>> = {
+  copied: '공유 문구와 링크를 복사했어요. 붙여넣기 해 보세요!',
+  unavailable: '이 브라우저에서는 공유를 지원하지 않아요',
+};
 
 export default function Result() {
   const router = useRouter();
   const { profile } = useProfile();
   const { width } = useWindowDimensions();
   const result = useMemo(() => (profile ? analyze(profile.birth, content, calibration) : null), [profile]);
+  const cardRef = useRef<ComponentRef<typeof View>>(null);
+  const [sharing, setSharing] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   // 새로고침 등으로 입력 정보가 없으면 온보딩으로
   if (!profile || !result) return <Redirect href="/" />;
 
-  const chartSize = Math.min(width, MAX_WIDTH) - PAD * 2 - CARD_PAD * 2;
+  const chartSize = Math.min(width, MAX_WIDTH) - PAD * 2 - SHARE_CARD_PADDING * 2;
   const main = [...result.main].sort((a, b) => a.theme.order - b.theme.order);
+
+  const onShare = async () => {
+    setSharing(true);
+    setNotice(null);
+    try {
+      const text = shareText({ nickname: profile.nickname, title: result.title.label, top: result.title.top }, appUrl());
+      const outcome = await shareResult(cardRef, text);
+      setNotice(SHARE_NOTICE[outcome] ?? null);
+    } catch {
+      setNotice('공유하지 못했어요. 잠시 뒤에 다시 시도해 주세요');
+    } finally {
+      setSharing(false);
+    }
+  };
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <View style={styles.hero}>
-        <Mascot mood="happy" size={96} />
-        <Text color="textSecondary">{profile.nickname}님은</Text>
-        <Text variant="title" align="center">
-          {result.title.label}
-        </Text>
-        <View style={styles.chips}>
-          {result.title.top.map((r) => (
-            <Badge key={r.theme.theme_id} label={`${r.theme.emoji} ${r.theme.name} ${r.grade.grade}`} />
-          ))}
-        </View>
+      <View style={styles.shareBlock}>
+        <ShareCard
+          ref={cardRef}
+          nickname={profile.nickname}
+          title={result.title.label}
+          top={result.title.top}
+          main={main}
+          hourKnown={result.hourKnown}
+          chartSize={chartSize}
+        />
+        <Button label="결과 공유하기" onPress={onShare} loading={sharing} fullWidth />
+        {notice ? (
+          <Text variant="caption" color="textSecondary" align="center" accessibilityLiveRegion="polite">
+            {notice}
+          </Text>
+        ) : null}
       </View>
-
-      <Card padding="lg" style={styles.chartCard}>
-        <HexagonChart results={main} size={chartSize} />
-        {!result.hourKnown ? <Badge label="⏰ 시간 입력 시 더 정확해요" tone="accent" /> : null}
-      </Card>
 
       <View style={styles.section}>
         <Text variant="heading">테마별 풀이</Text>
@@ -109,9 +132,7 @@ function BonusCard({ result: r }: { result: ThemeResult }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
   content: { padding: PAD, paddingTop: space.xxxl, gap: space.xxl, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
-  hero: { alignItems: 'center', gap: space.xs },
-  chips: { flexDirection: 'row', gap: space.xs, marginTop: space.xs },
-  chartCard: { alignItems: 'center', gap: space.md },
+  shareBlock: { gap: space.md },
   section: { gap: space.md },
   row: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
   dot: { width: 10, height: 10, borderRadius: 5, marginTop: 7 },
