@@ -33,7 +33,7 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 
 ## 작업 규칙
 - **디자인 시스템 먼저**: 토큰(color/typography/spacing/radius) + 공통 컴포넌트(Text, Button, Card, Badge). 화면은 이것만 조합
-- 기능 단위 브랜치 + PR. PR 설명에 "왜 이렇게 했는지"를 남긴다 (포트폴리오 케이스 스터디 재료)
+- 1인 작업이라 브랜치·PR 없이 `main`에 바로 커밋·push한다 (CI는 push마다 돈다). "왜 이렇게 했는지"는 커밋 메시지 본문과 `docs/decisions/`에 남긴다 (포트폴리오 케이스 스터디 재료). 예외적으로 PR을 쓸 때는 squash merge
 - 의사결정은 `docs/decisions/` 에 짧게 기록 (예: 왜 Expo, 왜 백분위, 왜 엑셀 파이프라인)
 - 성능 작업은 전/후 수치를 `docs/perf.md` 에 기록
 - 웹 미지원 기능은 플랫폼 분기: 공유 카드 캡처(view-shot), AdMob → `*.web.tsx` 로 대체 구현
