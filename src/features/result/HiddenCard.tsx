@@ -27,9 +27,6 @@ export function HiddenCard({ onReveal }: { onReveal: () => void }) {
           <Text variant="bodyStrong" color="textInverse">
             만 19세 이상인가요?
           </Text>
-          <Text variant="caption" color="textInverse" style={styles.dim}>
-            성적인 농담이 포함된 카드예요. 연 카드는 언제든 다시 덮을 수 있어요.
-          </Text>
           <View style={styles.row}>
             <View style={styles.flex}>
               <Button label="아니요" variant="secondary" size="md" fullWidth onPress={() => setConfirming(false)} />
