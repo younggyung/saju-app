@@ -51,7 +51,7 @@ export default function Onboarding() {
     const r = validate(form);
     if (!r.ok) return;
     setProfile(r.profile);
-    router.push('/result');
+    router.push('/loading');
   };
 
   const mood: MascotMood = hasErrors ? 'surprised' : complete ? 'happy' : 'default';
