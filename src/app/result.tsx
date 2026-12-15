@@ -1,12 +1,11 @@
 import { Redirect, useRouter } from 'expo-router';
-import { useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { calibration, content } from '@/content';
 import { Badge, Button, Card, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
-import { analyze, type ThemeResult } from '@/engine';
-import { useProfile } from '@/features/profile/ProfileContext';
+import type { ThemeResult } from '@/engine';
 import { rankLabel } from '@/features/result/format';
+import { useAnalysis } from '@/features/result/useAnalysis';
 import { SHARE_CARD_PADDING, ShareCard } from '@/features/share/ShareCard';
 import { appUrl, shareResult, type ShareOutcome } from '@/features/share/shareResult';
 import { shareText } from '@/features/share/text';
@@ -21,18 +20,19 @@ const SHARE_NOTICE: Partial<Record<ShareOutcome, string>> = {
 
 export default function Result() {
   const router = useRouter();
-  const { profile } = useProfile();
   const { width } = useWindowDimensions();
-  const result = useMemo(() => (profile ? analyze(profile.birth, content, calibration) : null), [profile]);
+  const result = useAnalysis();
   const cardRef = useRef<ComponentRef<typeof View>>(null);
   const [sharing, setSharing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   // 새로고침 등으로 입력 정보가 없으면 온보딩으로
-  if (!profile || !result) return <Redirect href="/" />;
+  if (!result) return <Redirect href="/" />;
+  const { profile, main } = result;
 
   const chartSize = Math.min(width, MAX_WIDTH) - PAD * 2 - SHARE_CARD_PADDING * 2;
-  const main = [...result.main].sort((a, b) => a.theme.order - b.theme.order);
+
+  const openTheme = (id: string) => router.push({ pathname: '/theme/[id]', params: { id } });
 
   const onShare = async () => {
     setSharing(true);
@@ -71,7 +71,7 @@ export default function Result() {
       <View style={styles.section}>
         <Text variant="heading">테마별 풀이</Text>
         {main.map((r) => (
-          <ThemeRow key={r.theme.theme_id} result={r} />
+          <ThemeRow key={r.theme.theme_id} result={r} onPress={() => openTheme(r.theme.theme_id)} />
         ))}
       </View>
 
@@ -79,7 +79,7 @@ export default function Result() {
         <View style={styles.section}>
           <Text variant="heading">보너스 카드</Text>
           {result.bonus.map((r) => (
-            <BonusCard key={r.theme.theme_id} result={r} />
+            <BonusCard key={r.theme.theme_id} result={r} onPress={() => openTheme(r.theme.theme_id)} />
           ))}
         </View>
       ) : null}
@@ -89,10 +89,10 @@ export default function Result() {
   );
 }
 
-function ThemeRow({ result: r }: { result: ThemeResult }) {
+function ThemeRow({ result: r, onPress }: { result: ThemeResult; onPress: () => void }) {
   const rank = rankLabel(r.percentile);
   return (
-    <Card variant="outlined" padding="lg" style={styles.row}>
+    <Card variant="outlined" padding="lg" style={styles.row} onPress={onPress} accessibilityLabel={`${r.theme.name} ${r.grade.grade}등급, ${r.grade.title}. 자세히 보기`}>
       <View style={[styles.dot, { backgroundColor: themeColor[r.theme.theme_id as ThemeId] }]} />
       <View style={styles.rowBody}>
         <View style={styles.rowHead}>
@@ -110,13 +110,14 @@ function ThemeRow({ result: r }: { result: ThemeResult }) {
           {r.grade.title} · {r.grade.oneliner}
         </Text>
       </View>
+      <Text color="textMuted" style={styles.chevron}>›</Text>
     </Card>
   );
 }
 
-function BonusCard({ result: r }: { result: ThemeResult }) {
+function BonusCard({ result: r, onPress }: { result: ThemeResult; onPress: () => void }) {
   return (
-    <Card variant="muted" padding="lg" style={styles.bonus}>
+    <Card variant="muted" padding="lg" style={styles.bonus} onPress={onPress}>
       <View style={styles.rowHead}>
         <Text variant="heading">
           {r.theme.emoji} {r.theme.name}
@@ -139,4 +140,5 @@ const styles = StyleSheet.create({
   rowBody: { flex: 1, gap: space.xxs },
   rowHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },
   bonus: { gap: space.xs },
+  chevron: { fontSize: 22, lineHeight: 22, alignSelf: 'center' },
 });

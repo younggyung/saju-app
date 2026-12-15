@@ -1,0 +1,126 @@
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import { Badge, Button, Card, Mascot, Text, color, space, themeColor, type Grade, type MascotMood, type ThemeId } from '@/design';
+import { rankLabel } from '@/features/result/format';
+import { useAnalysis } from '@/features/result/useAnalysis';
+import { themeReasons } from '@/features/theme/reasons';
+
+const MOOD_BY_GRADE: Record<string, MascotMood> = { S: 'happy', A: 'happy', B: 'default', C: 'surprised', D: 'sleepy' };
+
+/** 테마 상세: 내 등급 풀이 + 근거(어떤 기운이 올리고 깎았나) + 다른 등급 미리보기 */
+export default function ThemeDetail() {
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const analysis = useAnalysis();
+
+  if (!analysis) return <Redirect href="/" />;
+  const r = [...analysis.main, ...analysis.bonus].find((x) => x.theme.theme_id === id);
+  if (!r) return <Redirect href="/result" />;
+
+  const accent = themeColor[r.theme.theme_id as ThemeId] ?? color.primary;
+  const rank = rankLabel(r.percentile);
+  const reasons = themeReasons(analysis.factors, r.theme.weights);
+
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <View style={styles.back}>
+        {/* 링크로 바로 들어온 경우(웹)엔 돌아갈 화면이 없으니 결과로 교체 */}
+        <Button
+          label="← 결과로"
+          variant="ghost"
+          size="md"
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/result'))}
+        />
+      </View>
+
+      <View style={styles.hero}>
+        <Mascot mood={MOOD_BY_GRADE[r.grade.grade] ?? 'default'} size={104} />
+        <Text variant="heading" color="textSecondary">
+          {r.theme.emoji} {r.theme.name}
+        </Text>
+        <View style={styles.gradeRow}>
+          <Badge grade={r.grade.grade as Grade} label={`${r.grade.grade}등급`} />
+          {rank ? (
+            <Text variant="caption" color="textSecondary">
+              {rank}
+            </Text>
+          ) : null}
+        </View>
+        <Text variant="display" align="center">
+          {r.grade.title}
+        </Text>
+      </View>
+
+      <Card padding="xl" style={[styles.gap, { borderTopWidth: 4, borderTopColor: accent }]}>
+        <Text variant="heading">{r.grade.oneliner}</Text>
+        <Text color="textSecondary">{r.grade.description}</Text>
+      </Card>
+
+      <View style={styles.section}>
+        <Text variant="heading">내 사주 속 근거</Text>
+        {reasons.length > 0 ? (
+          <Card variant="outlined" padding="lg" style={styles.gap}>
+            {reasons.map((x) => (
+              <View key={x.key} style={styles.reason}>
+                <Text variant="bodyStrong" color={x.direction === 'up' ? 'text' : 'textAccent'} style={styles.sign}>
+                  {x.direction === 'up' ? '＋' : '－'}
+                </Text>
+                <Text style={styles.flex}>{x.text}</Text>
+                <Text variant="caption" color="textSecondary">
+                  {x.direction === 'up' ? '올려줬어요' : '깎았어요'}
+                </Text>
+              </View>
+            ))}
+          </Card>
+        ) : (
+          <Card variant="muted" padding="lg">
+            <Text color="textSecondary">이 테마에 두드러진 기운은 없어요. 고르게 평범한 편이에요.</Text>
+          </Card>
+        )}
+        {!analysis.hourKnown ? (
+          <Text variant="caption" color="textMuted">
+            태어난 시간을 몰라서 시주(時柱)는 빼고 계산했어요.
+          </Text>
+        ) : null}
+      </View>
+
+      <View style={styles.section}>
+        <Text variant="heading">다른 등급은?</Text>
+        <Card variant="muted" padding="md" style={styles.gap}>
+          {r.theme.grades.map((g) => {
+            const mine = g.grade === r.grade.grade;
+            return (
+              <View key={g.grade} style={[styles.ladder, mine && styles.mine]} accessibilityState={{ selected: mine }}>
+                <Badge grade={g.grade as Grade} label={g.grade} />
+                <Text variant={mine ? 'bodyStrong' : 'body'} color={mine ? 'text' : 'textSecondary'} style={styles.flex}>
+                  {g.title}
+                </Text>
+                {mine ? (
+                  <Text variant="label" color="textAccent">
+                    나
+                  </Text>
+                ) : null}
+              </View>
+            );
+          })}
+        </Card>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: color.bg },
+  content: { padding: space.xl, paddingTop: space.xxl, gap: space.xl, width: '100%', maxWidth: 480, alignSelf: 'center' },
+  back: { alignSelf: 'flex-start', marginLeft: -space.md },
+  hero: { alignItems: 'center', gap: space.xs },
+  gradeRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  gap: { gap: space.sm },
+  section: { gap: space.md },
+  reason: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  sign: { width: 20, textAlign: 'center' },
+  flex: { flex: 1 },
+  ladder: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.sm, borderRadius: 10 },
+  mine: { backgroundColor: color.surface },
+});
