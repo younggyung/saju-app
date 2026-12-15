@@ -4,6 +4,8 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 
 import { Badge, Button, Card, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
 import type { ThemeResult } from '@/engine';
+import { dateLabel } from '@/features/daily/format';
+import { useTodayFortune } from '@/features/daily/useTodayFortune';
 import { rankLabel } from '@/features/result/format';
 import { useAnalysis } from '@/features/result/useAnalysis';
 import { SHARE_CARD_PADDING, ShareCard } from '@/features/share/ShareCard';
@@ -25,6 +27,7 @@ export default function Result() {
   const cardRef = useRef<ComponentRef<typeof View>>(null);
   const [sharing, setSharing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const today = useTodayFortune(state.status === 'ready' ? state.analysis.chart : null);
 
   if (state.status === 'loading') return <View style={styles.screen} />;
   // 입력 정보가 없으면 온보딩으로
@@ -72,6 +75,25 @@ export default function Result() {
           </Text>
         ) : null}
       </View>
+
+      {today ? (
+        <Card
+          variant="outlined"
+          padding="lg"
+          style={styles.row}
+          onPress={() => router.push('/today')}
+          accessibilityLabel={`오늘의 운세, ${dateLabel(today.date)}, ${today.keyword}. 자세히 보기`}
+        >
+          <Text variant="heading">☀️</Text>
+          <View style={styles.rowBody}>
+            <Text variant="bodyStrong">오늘의 운세</Text>
+            <Text variant="caption" color="textSecondary">
+              {dateLabel(today.date)} · {today.keyword}
+            </Text>
+          </View>
+          <Text color="textMuted" style={styles.chevron}>›</Text>
+        </Card>
+      ) : null}
 
       <View style={styles.section}>
         <Text variant="heading">테마별 풀이</Text>

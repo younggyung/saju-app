@@ -1,5 +1,5 @@
 import { calculateFourPillars } from "manseryeok";
-import type { BirthInput, Chart, HeavenlyStem } from "./types";
+import type { BirthInput, Chart, EarthlyBranch, HeavenlyStem } from "./types";
 
 /** 출생 정보 → 원국. 시간을 모르면 정오로 계산한 뒤 시주를 버린다 (연·월·일주는 시간과 무관) */
 export function toChart(input: BirthInput): Chart {
@@ -21,13 +21,14 @@ export function toChart(input: BirthInput): Chart {
   };
 }
 
-/** 특정 날짜의 일간 (오늘의 운세용) */
-export function dayStemOf(date: Date): HeavenlyStem {
-  return calculateFourPillars({
+/** 특정 날짜(기기 현지 날짜)의 일주 — 오늘의 운세용 */
+export function dayPillarOf(date: Date): { heavenlyStem: HeavenlyStem; earthlyBranch: EarthlyBranch } {
+  const { day } = calculateFourPillars({
     year: date.getFullYear(),
     month: date.getMonth() + 1,
     day: date.getDate(),
     hour: 12,
     minute: 0,
-  }).day.heavenlyStem;
+  });
+  return { heavenlyStem: day.heavenlyStem, earthlyBranch: day.earthlyBranch };
 }

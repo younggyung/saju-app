@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calibration as cal, content } from "../content";
-import { analyze, extractFactors, toChart, todayFortune, toPercentile } from "./index";
+import { analyze, dayPillarLabel, extractFactors, stemLabel, toChart, todayFortune, toPercentile } from "./index";
 
 const themes = content.themes;
 // manseryeok README 예시: 1992-10-24 05:30 → 임신 / 경술 / 계유 / 을묘
@@ -75,5 +75,18 @@ describe("오늘의 운세", () => {
     const r = todayFortune(chart, content.daily, new Date(2026, 11, 2));
     expect(r.total.length).toBeGreaterThan(0);
     expect(["비견", "겁재", "식신", "상관", "편재", "정재", "편관", "정관", "편인", "정인"]).toContain(r.tenGod);
+    expect(r.myStem).toBe(chart.pillars.day.heavenlyStem);
+  });
+
+  it("같은 날이면 시각과 무관하게 같은 일진", () => {
+    const a = todayFortune(toChart(base), content.daily, new Date(2026, 11, 15, 0, 5));
+    const b = todayFortune(toChart(base), content.daily, new Date(2026, 11, 15, 23, 55));
+    expect(a.dayPillar).toEqual(b.dayPillar);
+    expect(dayPillarLabel(a.dayPillar)).toBe("계해일(癸亥日)");
+  });
+
+  it("천간 표기", () => {
+    expect(stemLabel("갑")).toBe("갑목(甲木)");
+    expect(stemLabel("계")).toBe("계수(癸水)");
   });
 });
