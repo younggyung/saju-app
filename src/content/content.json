@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02T08:27:21.334Z",
+  "version": "2026-12-15T06:29:26.961Z",
   "themes": [
     {
       "theme_id": "mental",
@@ -27,7 +27,7 @@
         },
         {
           "grade": "B",
-          "min_score": 55,
+          "min_score": 45,
           "max_score": 74,
           "title": "평균 멘탈",
           "oneliner": "멘탈 보통, 단 월요일 제외.",
@@ -35,8 +35,8 @@
         },
         {
           "grade": "C",
-          "min_score": 35,
-          "max_score": 54,
+          "min_score": 20,
+          "max_score": 44,
           "title": "유리멘탈 주의보",
           "oneliner": "카톡 '1' 하나에 하루 기분이 좌우돼요.",
           "description": "주변 기운에 영향을 많이 받아요. 대신 남의 감정을 누구보다 빨리 알아채는 공감 능력자예요."
@@ -44,7 +44,7 @@
         {
           "grade": "D",
           "min_score": 0,
-          "max_score": 34,
+          "max_score": 19,
           "title": "두부멘탈",
           "oneliner": "살살 다뤄주세요, 파손 주의.",
           "description": "예민한 만큼 섬세해요. 혼자 충전하는 시간이 꼭 필요한 타입이에요."
@@ -84,7 +84,7 @@
         },
         {
           "grade": "B",
-          "min_score": 55,
+          "min_score": 45,
           "max_score": 74,
           "title": "주고받는 인연",
           "oneliner": "준 만큼 돌아오는 정직한 인복.",
@@ -92,8 +92,8 @@
         },
         {
           "grade": "C",
-          "min_score": 35,
-          "max_score": 54,
+          "min_score": 20,
+          "max_score": 44,
           "title": "자수성가형",
           "oneliner": "내 편은 내가 만든다.",
           "description": "도움받기보다 스스로 해결하는 게 익숙해요. 대신 한번 맺은 인연은 오래가요."
@@ -101,7 +101,7 @@
         {
           "grade": "D",
           "min_score": 0,
-          "max_score": 34,
+          "max_score": 19,
           "title": "솔로 플레이어",
           "oneliner": "혼자서도 잘해요, 진짜로.",
           "description": "남에게 기대기 어려운 만큼 독립심이 강해요. 사람보다 실력이 빽이에요."
@@ -140,7 +140,7 @@
         },
         {
           "grade": "B",
-          "min_score": 55,
+          "min_score": 45,
           "max_score": 74,
           "title": "월급 수호자",
           "oneliner": "들어온 만큼은 지켜내요.",
@@ -148,8 +148,8 @@
         },
         {
           "grade": "C",
-          "min_score": 35,
-          "max_score": 54,
+          "min_score": 20,
+          "max_score": 44,
           "title": "텅장 위험군",
           "oneliner": "통장은 돈이 스쳐 가는 정거장.",
           "description": "버는 만큼 나가는 흐름이에요. 월급날 바로 빠져나가는 자동이체 저축이 답이에요."
@@ -157,7 +157,7 @@
         {
           "grade": "D",
           "min_score": 0,
-          "max_score": 34,
+          "max_score": 19,
           "title": "시발비용 전문가",
           "oneliner": "스트레스 = 결제 버튼.",
           "description": "돈보다 경험에 쓰는 체질이에요. 지갑 열기 전에 장바구니에 하루 묵혀두기 추천."
@@ -196,7 +196,7 @@
         },
         {
           "grade": "B",
-          "min_score": 55,
+          "min_score": 45,
           "max_score": 74,
           "title": "스며드는 매력",
           "oneliner": "첫인상보다 두 번째 만남이 강해요.",
@@ -204,8 +204,8 @@
         },
         {
           "grade": "C",
-          "min_score": 35,
-          "max_score": 54,
+          "min_score": 20,
+          "max_score": 44,
           "title": "철벽 수비수",
           "oneliner": "관심 있어도 티가 안 나는 게 문제.",
           "description": "마음은 있는데 표현이 서툴러요. 먼저 웃어주기만 해도 확률이 두 배."
@@ -213,7 +213,7 @@
         {
           "grade": "D",
           "min_score": 0,
-          "max_score": 34,
+          "max_score": 19,
           "title": "연애세포 휴면 중",
           "oneliner": "깨우면 일어나긴 해요.",
           "description": "지금은 연애보다 내 삶이 더 재밌는 시기예요. 때가 오면 한 번에 깊게 빠지는 타입."
@@ -252,7 +252,7 @@
         },
         {
           "grade": "B",
-          "min_score": 55,
+          "min_score": 45,
           "max_score": 74,
           "title": "1인분 확실",
           "oneliner": "칼퇴할 자격이 있는 사람.",
@@ -260,8 +260,8 @@
         },
         {
           "grade": "C",
-          "min_score": 35,
-          "max_score": 54,
+          "min_score": 20,
+          "max_score": 44,
           "title": "몰입형",
           "oneliner": "꽂히면 천재, 아니면 딴생각.",
           "description": "관심사에 따라 성과 편차가 커요. 좋아하는 일을 찾으면 판이 바뀌어요."
@@ -269,7 +269,7 @@
         {
           "grade": "D",
           "min_score": 0,
-          "max_score": 34,
+          "max_score": 19,
           "title": "자유로운 영혼",
           "oneliner": "회사보다 내 일이 맞는 사람.",
           "description": "조직의 규칙과는 잘 안 맞아요. 프리랜서나 창업 기질이 숨어 있어요."
@@ -308,7 +308,7 @@
         },
         {
           "grade": "B",
-          "min_score": 55,
+          "min_score": 45,
           "max_score": 74,
           "title": "선택적 인싸",
           "oneliner": "친한 사람 앞에서만 텐션 MAX.",
@@ -316,8 +316,8 @@
         },
         {
           "grade": "C",
-          "min_score": 35,
-          "max_score": 54,
+          "min_score": 20,
+          "max_score": 44,
           "title": "소수정예",
           "oneliner": "친구는 적어도 다 찐친.",
           "description": "넓은 관계보다 깊은 관계를 좋아해요. 의리 하나는 최고."
@@ -325,7 +325,7 @@
         {
           "grade": "D",
           "min_score": 0,
-          "max_score": 34,
+          "max_score": 19,
           "title": "프로 집순이·집돌이",
           "oneliner": "약속 취소 문자에 행복해져요.",
           "description": "혼자 있을 때 에너지가 차는 타입이에요. 이불 속이 제일 안전해요."
@@ -364,7 +364,7 @@
         },
         {
           "grade": "B",
-          "min_score": 55,
+          "min_score": 45,
           "max_score": 74,
           "title": "리드 당하는 반전형",
           "oneliner": "상대가 리드하면 의외로 잘 따라가요.",
@@ -372,8 +372,8 @@
         },
         {
           "grade": "C",
-          "min_score": 35,
-          "max_score": 54,
+          "min_score": 20,
+          "max_score": 44,
           "title": "분위기 타는 타입",
           "oneliner": "\"불 끌까?\"까지는 말할 수 있어요.",
           "description": "분위기와 술 한잔이 있어야 시동이 걸려요. 무드가 전부인 타입."
@@ -381,7 +381,7 @@
         {
           "grade": "D",
           "min_score": 0,
-          "max_score": 34,
+          "max_score": 19,
           "title": "청정구역",
           "oneliner": "손만 잡아도 혈압 상승.",
           "description": "순수 그 자체예요. 이 결과 보고 얼굴 빨개졌다면 정답."
@@ -423,7 +423,7 @@
         },
         {
           "grade": "B",
-          "min_score": 55,
+          "min_score": 45,
           "max_score": 74,
           "title": "여행도 좋고 집도 좋아",
           "oneliner": "떠나는 것도 좋지만 돌아오는 게 더 좋아요.",
@@ -431,8 +431,8 @@
         },
         {
           "grade": "C",
-          "min_score": 35,
-          "max_score": 54,
+          "min_score": 20,
+          "max_score": 44,
           "title": "동네 탐험가",
           "oneliner": "멀리보다 깊게, 동네 맛집은 내가 다 알아요.",
           "description": "익숙한 곳에서 안정감을 느껴요. 단골집이 곧 내 영역."
@@ -440,7 +440,7 @@
         {
           "grade": "D",
           "min_score": 0,
-          "max_score": 34,
+          "max_score": 19,
           "title": "붙박이장",
           "oneliner": "이불 밖은 위험해.",
           "description": "한자리에 뿌리내릴수록 운이 쌓이는 타입이에요. 집이 최고의 여행지."
