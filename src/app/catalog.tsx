@@ -1,13 +1,16 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import {
   Badge,
   Button,
   Card,
+  Checkbox,
   MASCOT_MOODS,
   Mascot,
+  SegmentedControl,
   Text,
+  TextField,
   color,
   gradeColor,
   space,
@@ -69,6 +72,10 @@ export default function Catalog() {
         </View>
       </Section>
 
+      <Section title="입력">
+        <CatalogInputs />
+      </Section>
+
       <Section title="배지">
         <View style={styles.row}>
           {(Object.keys(gradeColor) as Grade[]).map((g) => (
@@ -97,6 +104,29 @@ export default function Catalog() {
         </Card>
       </Section>
     </ScrollView>
+  );
+}
+
+function CatalogInputs() {
+  const [text, setText] = useState('');
+  const [seg, setSeg] = useState<'a' | 'b' | null>('a');
+  const [checked, setChecked] = useState(true);
+  return (
+    <>
+      <TextField label="기본" placeholder="입력해 주세요" value={text} onChangeText={setText} helper="도움말" />
+      <TextField label="에러" value="1999.02.29" error="없는 날짜예요" />
+      <TextField label="비활성" value="" placeholder="몰라도 괜찮아요" editable={false} />
+      <SegmentedControl
+        label="세그먼트"
+        options={[
+          { value: 'a', label: '양력' },
+          { value: 'b', label: '음력' },
+        ]}
+        value={seg}
+        onChange={setSeg}
+      />
+      <Checkbox label="체크박스" checked={checked} onChange={setChecked} />
+    </>
   );
 }
 
