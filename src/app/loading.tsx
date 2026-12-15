@@ -17,7 +17,7 @@ const DURATION_REDUCED = 600;
 
 export default function Loading() {
   const router = useRouter();
-  const { profile } = useProfile();
+  const { profile, hydrated } = useProfile();
   const reduceMotion = useReducedMotion();
   const duration = reduceMotion ? DURATION_REDUCED : DURATION;
   const [step, setStep] = useState(0);
@@ -36,6 +36,7 @@ export default function Loading() {
 
   const barStyle = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
 
+  if (!hydrated) return <View style={styles.screen} />;
   if (!profile) return <Redirect href="/" />;
 
   return (

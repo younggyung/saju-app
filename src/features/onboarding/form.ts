@@ -159,3 +159,30 @@ function parseTime(digits: string): { hour: number; minute: number } | { error: 
   if (minute > 59) return { error: '분은 00~59 사이로 입력해 주세요' };
   return { hour, minute };
 }
+
+// ---------- 저장된 프로필 ↔ 폼 ----------
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+/** "정보 수정하기": 저장된 프로필로 입력 칸을 다시 채운다 */
+export function formFromProfile({ nickname, birth }: Profile): OnboardingForm {
+  const timeUnknown = birth.hour === null;
+  return {
+    nickname,
+    birthDate: `${birth.year}${pad2(birth.month)}${pad2(birth.day)}`,
+    calendar: birth.isLunar ? 'lunar' : 'solar',
+    isLeapMonth: !!birth.isLunar && !!birth.isLeapMonth,
+    birthTime: timeUnknown ? '' : `${pad2(birth.hour!)}${pad2(birth.minute ?? 0)}`,
+    timeUnknown,
+    gender: birth.gender,
+  };
+}
+
+/** 설정 화면 요약: "1998.04.29 (양력) · 07:30 · 남성" */
+export function describeBirth({ birth }: Profile): string {
+  const date = `${birth.year}.${pad2(birth.month)}.${pad2(birth.day)}`;
+  const cal = birth.isLunar ? (birth.isLeapMonth ? '음력, 윤달' : '음력') : '양력';
+  const time = birth.hour === null ? '시간 모름' : `${pad2(birth.hour)}:${pad2(birth.minute ?? 0)}`;
+  const gender = birth.gender === 'male' ? '남성' : '여성';
+  return `${date} (${cal}) · ${time} · ${gender}`;
+}

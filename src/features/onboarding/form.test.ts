@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { emptyForm, formatDate, formatTime, isComplete, nextDigits, validate, type OnboardingForm } from './form';
+import { describeBirth, emptyForm, formFromProfile, formatDate, formatTime, isComplete, nextDigits, validate, type OnboardingForm } from './form';
 
 const TODAY = new Date(2026, 11, 15); // 2026-12-15
 
@@ -116,5 +116,25 @@ describe('validate', () => {
     const r = validate({ ...emptyForm }, TODAY);
     expect(r.ok).toBe(false);
     expect(!r.ok && Object.keys(r.errors).sort()).toEqual(['birthDate', 'birthTime', 'gender', 'nickname']);
+  });
+});
+
+describe('formFromProfile / describeBirth', () => {
+  it('폼 → 프로필 → 폼 왕복이 같다 (정보 수정하기)', () => {
+    const r = validate(filled, TODAY);
+    expect(r.ok && formFromProfile(r.profile)).toEqual(filled);
+  });
+
+  it('시간 모름 · 음력 윤달도 왕복', () => {
+    const form: OnboardingForm = { ...filled, birthDate: '20230210', calendar: 'lunar', isLeapMonth: true, birthTime: '', timeUnknown: true };
+    const r = validate(form, TODAY);
+    expect(r.ok && formFromProfile(r.profile)).toEqual(form);
+  });
+
+  it('요약 문구', () => {
+    const r = validate(filled, TODAY);
+    expect(r.ok && describeBirth(r.profile)).toBe('1998.04.29 (양력) · 14:30 · 여성');
+    const r2 = validate({ ...filled, birthDate: '20230210', calendar: 'lunar', isLeapMonth: true, timeUnknown: true }, TODAY);
+    expect(r2.ok && describeBirth(r2.profile)).toBe('2023.02.10 (음력, 윤달) · 시간 모름 · 여성');
   });
 });

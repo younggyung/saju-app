@@ -12,9 +12,11 @@ const MOOD_BY_GRADE: Record<string, MascotMood> = { S: 'happy', A: 'happy', B: '
 export default function ThemeDetail() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const analysis = useAnalysis();
+  const state = useAnalysis();
 
-  if (!analysis) return <Redirect href="/" />;
+  if (state.status === 'loading') return <View style={styles.screen} />;
+  if (state.status === 'empty') return <Redirect href="/" />;
+  const analysis = state.analysis;
   const r = [...analysis.main, ...analysis.bonus].find((x) => x.theme.theme_id === id);
   if (!r) return <Redirect href="/result" />;
 

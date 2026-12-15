@@ -21,13 +21,15 @@ const SHARE_NOTICE: Partial<Record<ShareOutcome, string>> = {
 export default function Result() {
   const router = useRouter();
   const { width } = useWindowDimensions();
-  const result = useAnalysis();
+  const state = useAnalysis();
   const cardRef = useRef<ComponentRef<typeof View>>(null);
   const [sharing, setSharing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // 새로고침 등으로 입력 정보가 없으면 온보딩으로
-  if (!result) return <Redirect href="/" />;
+  if (state.status === 'loading') return <View style={styles.screen} />;
+  // 입력 정보가 없으면 온보딩으로
+  if (state.status === 'empty') return <Redirect href="/" />;
+  const result = state.analysis;
   const { profile, main } = result;
 
   const chartSize = Math.min(width, MAX_WIDTH) - PAD * 2 - SHARE_CARD_PADDING * 2;
@@ -50,6 +52,9 @@ export default function Result() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <View style={styles.topBar}>
+        <Button label="⚙️ 설정" variant="ghost" size="md" onPress={() => router.push('/settings')} />
+      </View>
       <View style={styles.shareBlock}>
         <ShareCard
           ref={cardRef}
@@ -84,7 +89,12 @@ export default function Result() {
         </View>
       ) : null}
 
-      <Button label="다시 입력하기" variant="secondary" onPress={() => router.dismissTo('/')} fullWidth />
+      <Button
+        label="정보 수정하기"
+        variant="secondary"
+        onPress={() => router.push({ pathname: '/', params: { edit: '1' } })}
+        fullWidth
+      />
     </ScrollView>
   );
 }
@@ -132,7 +142,8 @@ function BonusCard({ result: r, onPress }: { result: ThemeResult; onPress: () =>
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
-  content: { padding: PAD, paddingTop: space.xxxl, gap: space.xxl, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
+  content: { padding: PAD, paddingTop: space.lg, gap: space.xxl, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
+  topBar: { alignSelf: 'flex-end', marginRight: -space.md, marginBottom: -space.lg },
   shareBlock: { gap: space.md },
   section: { gap: space.md },
   row: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },

@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -8,6 +8,7 @@ import {
   NICKNAME_MAX,
   TIME_DIGITS,
   emptyForm,
+  formFromProfile,
   formatDate,
   formatTime,
   isComplete,
@@ -30,11 +31,33 @@ const GENDER_OPTIONS = [
   { value: 'male', label: '남성' },
 ] as const satisfies readonly { value: Gender; label: string }[];
 
+/**
+ * 첫 화면. 저장된 프로필이 있으면 바로 결과로 보내고, ?edit=1 이면 저장된 값으로 채운 수정 폼을 보여준다.
+ * 저장소를 다 읽기 전(hydrated=false)엔 아무것도 판단하지 않는다.
+ */
+export default function Index() {
+  const { hydrated } = useProfile();
+  if (!hydrated) return <View style={styles.flex} />;
+  return <Entry />;
+}
+
+type Mode = 'toResult' | 'edit' | 'new';
+
+function Entry() {
+  const { profile } = useProfile();
+  const { edit } = useLocalSearchParams<{ edit?: string }>();
+  // 화면이 처음 열릴 때 한 번만 정한다. 제출로 프로필이 생겨도 결과로 튕기지 않고 로딩으로 가야 하므로
+  const [mode] = useState<Mode>(() => (!profile ? 'new' : edit === '1' ? 'edit' : 'toResult'));
+
+  if (mode === 'toResult') return <Redirect href="/result" />;
+  return <Onboarding initial={mode === 'edit' && profile ? formFromProfile(profile) : emptyForm} editing={mode === 'edit'} />;
+}
+
 /** 온보딩: 닉네임 · 생년월일(양/음력) · 태어난 시간(모름 가능) · 성별 */
-export default function Onboarding() {
+function Onboarding({ initial, editing }: { initial: OnboardingForm; editing: boolean }) {
   const router = useRouter();
   const { setProfile } = useProfile();
-  const [form, setForm] = useState<OnboardingForm>(emptyForm);
+  const [form, setForm] = useState<OnboardingForm>(initial);
   // 처음엔 조용히 두고, 한 번 제출을 시도한 뒤부터 입력할 때마다 다시 검사한다
   const [submitted, setSubmitted] = useState(false);
 
@@ -62,7 +85,7 @@ export default function Onboarding() {
         <View style={styles.hero}>
           <Mascot mood={mood} size={120} />
           <Card variant="muted" padding="md" style={styles.bubble}>
-            <Text align="center">{greeting(mood, form.nickname.trim())}</Text>
+            <Text align="center">{editing && mood === 'default' ? '고칠 곳이 있으면 바꿔줘. 다시 적어볼게' : greeting(mood, form.nickname.trim())}</Text>
           </Card>
         </View>
 
@@ -125,7 +148,7 @@ export default function Onboarding() {
           />
         </View>
 
-        <Button label="내 사주 보기" onPress={onSubmit} disabled={!complete} fullWidth />
+        <Button label={editing ? '이대로 다시 보기' : '내 사주 보기'} onPress={onSubmit} disabled={!complete} fullWidth />
       </ScrollView>
     </KeyboardAvoidingView>
   );
