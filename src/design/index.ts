@@ -7,6 +7,5 @@ export { Checkbox, type CheckboxProps } from './components/Checkbox';
 export { SegmentedControl, type SegmentOption, type SegmentedControlProps } from './components/SegmentedControl';
 export { Text, type TextProps } from './components/Text';
 export { TextField, type TextFieldProps } from './components/TextField';
-export { Toggle, type ToggleProps } from './components/Toggle';
 export { Mascot, type MascotProps } from './mascot/Mascot';
 export { MASCOT_MOODS, type MascotMood } from './mascot/types';

@@ -4,29 +4,20 @@ import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { content } from '@/content';
-import { Button, Card, Mascot, Text, Toggle, color, space } from '@/design';
+import { Button, Card, Mascot, Text, color, space } from '@/design';
 import { describeBirth } from '@/features/onboarding/form';
 import { useProfile } from '@/features/profile/ProfileContext';
 
-/** 설정: 내 정보 · 19금 모드 · 내 정보 지우기 · 앱 정보 */
+/** 설정: 내 정보 · 내 정보 지우기 · 앱 정보. 19금(히든 카드)은 결과 화면에서 직접 연다 */
 export default function Settings() {
   const router = useRouter();
-  const { profile, settings, hydrated, setAdult, reset } = useProfile();
-  // 19금 켜기와 정보 지우기는 한 번 더 확인한다 (웹에선 Alert가 동작하지 않아 화면 안에서 확인)
-  const [confirmAdult, setConfirmAdult] = useState(false);
+  const { profile, hydrated, reset } = useProfile();
+  // 정보 지우기는 한 번 더 확인한다 (웹에선 Alert가 동작하지 않아 화면 안에서 확인)
   const [confirmReset, setConfirmReset] = useState(false);
 
   if (!hydrated) return <View style={styles.screen} />;
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
-
-  const onToggleAdult = (next: boolean) => {
-    if (next) setConfirmAdult(true);
-    else {
-      setConfirmAdult(false);
-      setAdult(false);
-    }
-  };
 
   const onReset = () => {
     reset();
@@ -55,38 +46,6 @@ export default function Settings() {
           </Card>
         </Section>
       ) : null}
-
-      <Section title="표시">
-        <Card variant="outlined" padding="lg" style={styles.gap}>
-          <Toggle
-            label="19금 모드 🔞"
-            description="결과에 '변태력' 보너스 카드가 나와요. 성적인 농담이 포함돼요."
-            value={settings.adult || confirmAdult}
-            onChange={onToggleAdult}
-          />
-          {confirmAdult && !settings.adult ? (
-            <Card variant="muted" padding="md" style={styles.gap}>
-              <Text variant="bodyStrong">만 19세 이상인가요?</Text>
-              <View style={styles.row}>
-                <View style={styles.flex}>
-                  <Button label="취소" variant="secondary" size="md" fullWidth onPress={() => setConfirmAdult(false)} />
-                </View>
-                <View style={styles.flex}>
-                  <Button
-                    label="네, 맞아요"
-                    size="md"
-                    fullWidth
-                    onPress={() => {
-                      setAdult(true);
-                      setConfirmAdult(false);
-                    }}
-                  />
-                </View>
-              </View>
-            </Card>
-          ) : null}
-        </Card>
-      </Section>
 
       {profile ? (
         <Section title="데이터">

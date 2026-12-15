@@ -1,12 +1,15 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import Animated, { FlipInEasyY, useReducedMotion } from 'react-native-reanimated';
 
 import { Badge, Button, Card, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
 import type { ThemeResult } from '@/engine';
 import { AdBanner } from '@/features/ads/AdBanner';
 import { dateLabel } from '@/features/daily/format';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
+import { useProfile } from '@/features/profile/ProfileContext';
+import { HiddenCard } from '@/features/result/HiddenCard';
 import { rankLabel } from '@/features/result/format';
 import { useAnalysis } from '@/features/result/useAnalysis';
 import { SHARE_CARD_PADDING, ShareCard } from '@/features/share/ShareCard';
@@ -28,6 +31,10 @@ export default function Result() {
   const cardRef = useRef<ComponentRef<typeof View>>(null);
   const [sharing, setSharing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const { settings, setAdult } = useProfile();
+  const reduceMotion = useReducedMotion();
+  // 방금 뒤집은 경우에만 뒤집히는 애니메이션 (다시 들어올 땐 그냥 열린 채로)
+  const [justRevealed, setJustRevealed] = useState(false);
   const today = useTodayFortune(state.status === 'ready' ? state.analysis.chart : null);
 
   if (state.status === 'loading') return <View style={styles.screen} />;
@@ -103,14 +110,37 @@ export default function Result() {
         ))}
       </View>
 
-      {result.bonus.length > 0 ? (
-        <View style={styles.section}>
-          <Text variant="heading">보너스 카드</Text>
-          {result.bonus.map((r) => (
+      <View style={styles.section}>
+        <Text variant="heading">보너스 카드</Text>
+        {/* 19금 카드는 히든 카드가 있던 자리(맨 뒤)에서 뒤집히도록 뒤로 보낸다 */}
+        {[...result.bonus].sort((a, b) => Number(a.theme.adult) - Number(b.theme.adult)).map((r) =>
+          r.theme.adult ? (
+            <Animated.View key={r.theme.theme_id} entering={justRevealed && !reduceMotion ? FlipInEasyY.duration(600) : undefined}>
+              <BonusCard result={r} onPress={() => openTheme(r.theme.theme_id)} />
+            </Animated.View>
+          ) : (
             <BonusCard key={r.theme.theme_id} result={r} onPress={() => openTheme(r.theme.theme_id)} />
-          ))}
-        </View>
-      ) : null}
+          ),
+        )}
+        {settings.adult ? (
+          <Button
+            label="🙈 히든 카드 다시 덮기"
+            variant="ghost"
+            size="md"
+            onPress={() => {
+              setJustRevealed(false);
+              setAdult(false);
+            }}
+          />
+        ) : (
+          <HiddenCard
+            onReveal={() => {
+              setJustRevealed(true);
+              setAdult(true);
+            }}
+          />
+        )}
+      </View>
 
       <AdBanner />
 
