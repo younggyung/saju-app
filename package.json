@@ -18,7 +18,6 @@
     "mascot": "node scripts/mascot/render.mjs"
   },
   "dependencies": {
-    "eslint-config-expo": "~58.0.4",
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
@@ -43,6 +42,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2",
