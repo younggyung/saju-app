@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Card, Mascot, Text, color, radius, space, themeColor } from '@/design';
 import { dayPillarLabel, stemLabel } from '@/engine';
+import { AdBanner } from '@/features/ads/AdBanner';
 import { TEN_GOD_HINT, dateLabel, moodForLuck } from '@/features/daily/format';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
 import { useAnalysis } from '@/features/result/useAnalysis';
@@ -70,6 +71,8 @@ export default function Today() {
           기운은 {TEN_GOD_HINT[fortune.tenGod]} <Text variant="bodyStrong">{fortune.tenGod}</Text>이에요.
         </Text>
       </Card>
+
+      <AdBanner />
 
       <Text variant="caption" color="textMuted" align="center">
         운세는 매일 자정에 바뀌어요. 내일 또 만나요!

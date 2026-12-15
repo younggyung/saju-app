@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 
 import { Badge, Button, Card, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
 import type { ThemeResult } from '@/engine';
+import { AdBanner } from '@/features/ads/AdBanner';
 import { dateLabel } from '@/features/daily/format';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
 import { rankLabel } from '@/features/result/format';
@@ -110,6 +111,8 @@ export default function Result() {
           ))}
         </View>
       ) : null}
+
+      <AdBanner />
 
       <Button
         label="정보 수정하기"
