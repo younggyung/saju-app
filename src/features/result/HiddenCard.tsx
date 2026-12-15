@@ -25,7 +25,7 @@ export function HiddenCard({ onReveal }: { onReveal: () => void }) {
       {confirming ? (
         <>
           <Text variant="bodyStrong" color="textInverse">
-            만 19세 이상인가요?
+            뒤에 아무도 없나요? 🫣
           </Text>
           <View style={styles.row}>
             <View style={styles.flex}>
