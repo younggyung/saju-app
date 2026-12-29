@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Platform, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { color, radius, space, typography } from '../tokens';
 import { Text } from './Text';
@@ -14,6 +14,16 @@ export type TextFieldProps = Omit<TextInputProps, 'style' | 'placeholderTextColo
 export function TextField({ label, error, helper, editable = true, onFocus, onBlur, ...rest }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
   const message = error ?? helper;
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const { value, onChangeText } = rest;
+
+  // 웹 정적 HTML은 JS보다 먼저 보여서, 그 사이 입력한 글자는 화면에만 있고 상태엔 없다. 처음 한 번 상태로 옮긴다
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const typed = (inputRef.current as unknown as { value?: string } | null)?.value;
+    if (typed && typed !== value) onChangeText?.(typed);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <View style={styles.wrap}>
@@ -22,6 +32,7 @@ export function TextField({ label, error, helper, editable = true, onFocus, onBl
       </Text>
       <TextInput
         {...rest}
+        ref={inputRef}
         editable={editable}
         accessibilityLabel={label}
         accessibilityHint={message}

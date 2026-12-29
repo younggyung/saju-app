@@ -8,4 +8,5 @@ export { SegmentedControl, type SegmentOption, type SegmentedControlProps } from
 export { Text, type TextProps } from './components/Text';
 export { TextField, type TextFieldProps } from './components/TextField';
 export { Mascot, type MascotProps } from './mascot/Mascot';
+export { FillView, FlipInView, FloatView, UnfoldView, useReducedMotion } from './motion';
 export { MASCOT_MOODS, type MascotMood } from './mascot/types';

@@ -1,9 +1,8 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { Mascot, Text, color, radius, space } from '@/design';
+import { FillView, Mascot, Text, color, radius, space, useReducedMotion } from '@/design';
 import { useProfile } from '@/features/profile/ProfileContext';
 
 const STEPS = ['먹을 가는 중…', '사주팔자를 적는 중…', '여섯 가지 기운을 재는 중…'];
@@ -21,20 +20,16 @@ export default function Loading() {
   const reduceMotion = useReducedMotion();
   const duration = reduceMotion ? DURATION_REDUCED : DURATION;
   const [step, setStep] = useState(0);
-  const progress = useSharedValue(0);
 
   useEffect(() => {
     if (!profile) return;
-    progress.value = withTiming(1, { duration, easing: Easing.out(Easing.cubic) });
     const stepTimer = setInterval(() => setStep((s) => Math.min(s + 1, STEPS.length - 1)), duration / STEPS.length);
     const done = setTimeout(() => router.replace('/result'), duration);
     return () => {
       clearInterval(stepTimer);
       clearTimeout(done);
     };
-  }, [profile, duration, progress, router]);
-
-  const barStyle = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
+  }, [profile, duration, router]);
 
   if (!hydrated) return <View style={styles.screen} />;
   if (!profile) return <Redirect href="/" />;
@@ -51,7 +46,7 @@ export default function Loading() {
         </Text>
       </View>
       <View style={styles.track} accessibilityRole="progressbar">
-        <Animated.View style={[styles.bar, barStyle]} />
+        <FillView duration={duration} style={styles.bar} />
       </View>
     </View>
   );

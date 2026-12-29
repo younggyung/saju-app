@@ -1,9 +1,7 @@
-import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring } from 'react-native-reanimated';
 import Svg, { Circle, G, Line, Polygon, Text as SvgText } from 'react-native-svg';
 
-import { color, themeColor, typography, type ThemeId } from '@/design';
+import { UnfoldView, color, themeColor, typography, type ThemeId } from '@/design';
 import type { ThemeResult } from '@/engine';
 
 import { pointOnAxis, polygonPoints, ringPoints } from './geometry';
@@ -26,18 +24,6 @@ export function HexagonChart({ results, size }: Props) {
   const radius = size * 0.32;
   const n = results.length;
   const values = results.map((r) => r.display);
-
-  const reduceMotion = useReducedMotion();
-  const grow = useSharedValue(reduceMotion ? 1 : 0);
-  useEffect(() => {
-    if (reduceMotion) return;
-    grow.value = withDelay(150, withSpring(1, { damping: 12, stiffness: 90 }));
-  }, [grow, reduceMotion]);
-
-  const dataStyle = useAnimatedStyle(() => ({
-    opacity: Math.min(1, grow.value * 3),
-    transform: [{ scale: 0.2 + 0.8 * grow.value }],
-  }));
 
   const label = results
     .map((r) => `${r.theme.name} ${r.grade.grade}등급`)
@@ -93,7 +79,7 @@ export function HexagonChart({ results, size }: Props) {
         })}
       </Svg>
 
-      <Animated.View style={[StyleSheet.absoluteFill, dataStyle]}>
+      <UnfoldView style={StyleSheet.absoluteFill}>
         <Svg width={size} height={size}>
           <Polygon
             points={polygonPoints(values, center, radius)}
@@ -118,7 +104,7 @@ export function HexagonChart({ results, size }: Props) {
             );
           })}
         </Svg>
-      </Animated.View>
+      </UnfoldView>
     </View>
   );
 }

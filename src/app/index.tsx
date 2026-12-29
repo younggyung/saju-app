@@ -19,6 +19,7 @@ import {
   type OnboardingForm,
 } from '@/features/onboarding/form';
 import { useProfile } from '@/features/profile/ProfileContext';
+import { PRERENDER_ONBOARDING } from '@/features/profile/firstPaint';
 import type { Gender } from '@/engine';
 
 const CALENDAR_OPTIONS = [
@@ -31,26 +32,26 @@ const GENDER_OPTIONS = [
   { value: 'male', label: '남성' },
 ] as const satisfies readonly { value: Gender; label: string }[];
 
-/**
- * 첫 화면. 저장된 프로필이 있으면 바로 결과로 보내고, ?edit=1 이면 저장된 값으로 채운 수정 폼을 보여준다.
- * 저장소를 다 읽기 전(hydrated=false)엔 아무것도 판단하지 않는다.
- */
-export default function Index() {
-  const { hydrated } = useProfile();
-  if (!hydrated) return <View style={styles.flex} />;
-  return <Entry />;
-}
-
 type Mode = 'toResult' | 'edit' | 'new';
 
-function Entry() {
-  const { profile } = useProfile();
+/**
+ * 첫 화면. 저장된 프로필이 있으면 바로 결과로 보내고, ?edit=1 이면 저장된 값으로 채운 수정 폼을 보여준다.
+ * 모드는 저장소를 다 읽은 순간(hydrated) 한 번만 정한다. 제출로 프로필이 생겨도 결과로 튕기지 않고 로딩으로 가야 하므로.
+ *
+ * 읽기 전엔 네이티브는 빈 화면, 웹은 새 온보딩을 그린다 → 정적 HTML에 온보딩이 담겨 JS 전에 보인다.
+ * 읽은 뒤 'new'로 정해지면 같은 폼이 이어지므로 그 사이 입력한 값이 유지된다 (key가 같아야 한다).
+ */
+export default function Index() {
+  const { profile, hydrated } = useProfile();
   const { edit } = useLocalSearchParams<{ edit?: string }>();
-  // 화면이 처음 열릴 때 한 번만 정한다. 제출로 프로필이 생겨도 결과로 튕기지 않고 로딩으로 가야 하므로
-  const [mode] = useState<Mode>(() => (!profile ? 'new' : edit === '1' ? 'edit' : 'toResult'));
+  const [mode, setMode] = useState<Mode | null>(null);
 
+  if (hydrated && mode === null) setMode(!profile ? 'new' : edit === '1' ? 'edit' : 'toResult');
+
+  if (mode === null && !PRERENDER_ONBOARDING) return <View style={styles.flex} />;
   if (mode === 'toResult') return <Redirect href="/result" />;
-  return <Onboarding initial={mode === 'edit' && profile ? formFromProfile(profile) : emptyForm} editing={mode === 'edit'} />;
+  if (mode === 'edit' && profile) return <Onboarding key="edit" initial={formFromProfile(profile)} editing />;
+  return <Onboarding key="new" initial={emptyForm} editing={false} />;
 }
 
 /** 온보딩: 닉네임 · 생년월일(양/음력) · 태어난 시간(모름 가능) · 성별 */

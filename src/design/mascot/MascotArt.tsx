@@ -36,7 +36,15 @@ export function MascotShadow({ size }: { size: number }) {
 }
 
 export function MascotBody({ mood, size }: { mood: MascotMood; size: number }) {
-  return <Image source={SOURCES[mood]} style={{ width: size, height: size * ASPECT }} resizeMode="contain" />;
+  // defaultSource: 웹의 Image는 JS로 불러온 뒤에야 그림을 넣는다. 이걸 주면 정적 HTML에도 그림이 들어가 바로 보인다
+  return (
+    <Image
+      source={SOURCES[mood]}
+      defaultSource={SOURCES[mood]}
+      style={{ width: size, height: size * ASPECT }}
+      resizeMode="contain"
+    />
+  );
 }
 
 const styles = StyleSheet.create({

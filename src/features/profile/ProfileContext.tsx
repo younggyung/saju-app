@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 import type { Profile } from '@/features/onboarding/form';
 
+import { revealRoot } from './firstPaint';
 import { DEFAULT_SAVED, type Saved, type Settings } from './persist';
 import { clearSaved, loadSaved, writeSaved } from './storage';
 
@@ -37,6 +38,11 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       alive = false;
     };
   }, []);
+
+  // 읽은 결과로 화면이 정해진 뒤에 연다 (웹 재방문자의 온보딩 깜빡임 방지)
+  useEffect(() => {
+    if (hydrated) revealRoot();
+  }, [hydrated]);
 
   const value = useMemo<ProfileState>(() => {
     // 상태를 바꾸는 쪽에서 바로 저장한다 (불러오기 전 기본값으로 덮어쓰는 일이 없도록 effect로 저장하지 않음)
