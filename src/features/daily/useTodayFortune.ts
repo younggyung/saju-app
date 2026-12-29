@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { content } from '@/content';
+import { contentByLocale } from '@/content';
 import { todayFortune, type Chart } from '@/engine';
+import { useI18n } from '@/i18n';
 
 import { dateKey } from './format';
 
@@ -11,6 +12,7 @@ import { dateKey } from './format';
  * 앱이 다시 앞으로 올 때·1분마다 날짜 키를 확인한다 (키가 같으면 다시 계산하지 않음).
  */
 export function useTodayFortune(chart: Chart | null) {
+  const { locale } = useI18n();
   const [key, setKey] = useState(() => dateKey(new Date()));
 
   useEffect(() => {
@@ -27,6 +29,6 @@ export function useTodayFortune(chart: Chart | null) {
     if (!chart) return null;
     const [y, m, d] = key.split('-').map(Number);
     const date = new Date(y, m - 1, d);
-    return { date, ...todayFortune(chart, content.daily, date) };
-  }, [chart, key]);
+    return { date, ...todayFortune(chart, contentByLocale[locale].daily, date) };
+  }, [chart, key, locale]);
 }

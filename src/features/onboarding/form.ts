@@ -7,6 +7,7 @@
 import { isValidSolarDate, lunarToSolar } from 'manseryeok';
 
 import type { BirthInput, Gender } from '@/engine';
+import type { Messages } from '@/i18n';
 
 export type CalendarType = 'solar' | 'lunar';
 
@@ -84,25 +85,25 @@ export function isComplete(form: OnboardingForm): boolean {
 
 type Result = { ok: true; profile: Profile } | { ok: false; errors: FormErrors };
 
-export function validate(form: OnboardingForm, today: Date = new Date()): Result {
+export function validate(form: OnboardingForm, t: Messages, today: Date = new Date()): Result {
   const errors: FormErrors = {};
 
   const nickname = form.nickname.trim();
-  if (!nickname) errors.nickname = '닉네임을 입력해 주세요';
-  else if ([...nickname].length > NICKNAME_MAX) errors.nickname = `닉네임은 ${NICKNAME_MAX}자까지 쓸 수 있어요`;
+  if (!nickname) errors.nickname = t.errors.nicknameRequired;
+  else if ([...nickname].length > NICKNAME_MAX) errors.nickname = t.errors.nicknameTooLong(NICKNAME_MAX);
 
-  const date = parseDate(form, today);
+  const date = parseDate(form, t, today);
   if ('error' in date) errors.birthDate = date.error;
 
   let hour: number | null = null;
   let minute: number | null = null;
   if (!form.timeUnknown) {
-    const time = parseTime(form.birthTime);
+    const time = parseTime(form.birthTime, t);
     if ('error' in time) errors.birthTime = time.error;
     else ({ hour, minute } = time);
   }
 
-  if (!form.gender) errors.gender = '성별을 골라 주세요';
+  if (!form.gender) errors.gender = t.errors.genderRequired;
 
   if (Object.keys(errors).length > 0 || 'error' in date || !form.gender) return { ok: false, errors };
 
@@ -122,15 +123,15 @@ export function validate(form: OnboardingForm, today: Date = new Date()): Result
   };
 }
 
-function parseDate(form: OnboardingForm, today: Date): { year: number; month: number; day: number } | { error: string } {
-  if (form.birthDate.length !== DATE_DIGITS) return { error: '생년월일 8자리를 입력해 주세요 (예: 1998.04.29)' };
+function parseDate(form: OnboardingForm, t: Messages, today: Date): { year: number; month: number; day: number } | { error: string } {
+  if (form.birthDate.length !== DATE_DIGITS) return { error: t.errors.dateIncomplete };
 
   const year = Number(form.birthDate.slice(0, 4));
   const month = Number(form.birthDate.slice(4, 6));
   const day = Number(form.birthDate.slice(6, 8));
 
-  if (year < MIN_YEAR) return { error: `${MIN_YEAR}년 이후 날짜만 볼 수 있어요` };
-  if (month < 1 || month > 12) return { error: '월은 01~12 사이로 입력해 주세요' };
+  if (year < MIN_YEAR) return { error: t.errors.yearTooEarly(MIN_YEAR) };
+  if (month < 1 || month > 12) return { error: t.errors.monthRange };
 
   // 미래 날짜 검사는 양력 기준이라 음력은 변환 후 비교
   let solar = { year, month, day };
@@ -138,25 +139,25 @@ function parseDate(form: OnboardingForm, today: Date): { year: number; month: nu
     try {
       solar = lunarToSolar(year, month, day, form.isLeapMonth);
     } catch {
-      return { error: form.isLeapMonth ? `${year}년에는 윤${month}월이 없어요` : '없는 음력 날짜예요' };
+      return { error: form.isLeapMonth ? t.errors.noLeapMonth(year, month) : t.errors.noLunarDate };
     }
   } else if (!isValidSolarDate(year, month, day)) {
-    return { error: '없는 날짜예요' };
+    return { error: t.errors.noDate };
   }
 
   const birth = new Date(solar.year, solar.month - 1, solar.day);
   const endOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  if (birth > endOfToday) return { error: '미래 날짜는 입력할 수 없어요' };
+  if (birth > endOfToday) return { error: t.errors.futureDate };
 
   return { year, month, day };
 }
 
-function parseTime(digits: string): { hour: number; minute: number } | { error: string } {
-  if (digits.length !== TIME_DIGITS) return { error: '시간 4자리를 입력해 주세요 (예: 14:30)' };
+function parseTime(digits: string, t: Messages): { hour: number; minute: number } | { error: string } {
+  if (digits.length !== TIME_DIGITS) return { error: t.errors.timeIncomplete };
   const hour = Number(digits.slice(0, 2));
   const minute = Number(digits.slice(2, 4));
-  if (hour > 23) return { error: '시는 00~23 사이로 입력해 주세요' };
-  if (minute > 59) return { error: '분은 00~59 사이로 입력해 주세요' };
+  if (hour > 23) return { error: t.errors.hourRange };
+  if (minute > 59) return { error: t.errors.minuteRange };
   return { hour, minute };
 }
 
@@ -179,10 +180,10 @@ export function formFromProfile({ nickname, birth }: Profile): OnboardingForm {
 }
 
 /** 설정 화면 요약: "1998.04.29 (양력) · 07:30 · 남성" */
-export function describeBirth({ birth }: Profile): string {
+export function describeBirth({ birth }: Profile, t: Messages): string {
   const date = `${birth.year}.${pad2(birth.month)}.${pad2(birth.day)}`;
-  const cal = birth.isLunar ? (birth.isLeapMonth ? '음력, 윤달' : '음력') : '양력';
-  const time = birth.hour === null ? '시간 모름' : `${pad2(birth.hour)}:${pad2(birth.minute ?? 0)}`;
-  const gender = birth.gender === 'male' ? '남성' : '여성';
+  const cal = birth.isLunar ? (birth.isLeapMonth ? t.birth.lunarLeap : t.birth.lunar) : t.birth.solar;
+  const time = birth.hour === null ? t.birth.timeUnknown : `${pad2(birth.hour)}:${pad2(birth.minute ?? 0)}`;
+  const gender = birth.gender === 'male' ? t.onboarding.male : t.onboarding.female;
   return `${date} (${cal}) · ${time} · ${gender}`;
 }

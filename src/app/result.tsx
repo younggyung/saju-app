@@ -4,8 +4,8 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 
 import { Badge, Button, Card, FlipInView, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
 import type { ThemeResult } from '@/engine';
+import { useI18n, type Messages } from '@/i18n';
 import { AdBanner } from '@/features/ads/AdBanner';
-import { dateLabel } from '@/features/daily/format';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
 import { useProfile } from '@/features/profile/ProfileContext';
 import { HiddenCard } from '@/features/result/HiddenCard';
@@ -18,12 +18,13 @@ import { shareText } from '@/features/share/text';
 const MAX_WIDTH = 480;
 const PAD = space.xl;
 
-const SHARE_NOTICE: Partial<Record<ShareOutcome, string>> = {
-  copied: '공유 문구와 링크를 복사했어요. 붙여넣기 해 보세요!',
-  unavailable: '이 브라우저에서는 공유를 지원하지 않아요',
+const SHARE_NOTICE: Partial<Record<ShareOutcome, keyof Messages['result'] & ('copied' | 'shareUnavailable')>> = {
+  copied: 'copied',
+  unavailable: 'shareUnavailable',
 };
 
 export default function Result() {
+  const { t } = useI18n();
   const router = useRouter();
   const { width } = useWindowDimensions();
   const state = useAnalysis();
@@ -49,11 +50,12 @@ export default function Result() {
     setSharing(true);
     setNotice(null);
     try {
-      const text = shareText({ nickname: profile.nickname, title: result.title.label, top: result.title.top }, appUrl());
-      const outcome = await shareResult(cardRef, text);
-      setNotice(SHARE_NOTICE[outcome] ?? null);
+      const text = shareText({ nickname: profile.nickname, title: result.title.label, top: result.title.top }, t, appUrl());
+      const outcome = await shareResult(cardRef, text, t.share.dialogTitle);
+      const key = SHARE_NOTICE[outcome];
+      setNotice(key ? t.result[key] : null);
     } catch {
-      setNotice('공유하지 못했어요. 잠시 뒤에 다시 시도해 주세요');
+      setNotice(t.result.shareFailed);
     } finally {
       setSharing(false);
     }
@@ -62,7 +64,7 @@ export default function Result() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <View style={styles.topBar}>
-        <Button label="⚙️ 설정" variant="ghost" size="md" onPress={() => router.push('/settings')} />
+        <Button label={t.result.settings} variant="ghost" size="md" onPress={() => router.push('/settings')} />
       </View>
       <View style={styles.shareBlock}>
         <ShareCard
@@ -74,7 +76,7 @@ export default function Result() {
           hourKnown={result.hourKnown}
           chartSize={chartSize}
         />
-        <Button label="결과 공유하기" onPress={onShare} loading={sharing} fullWidth />
+        <Button label={t.result.share} onPress={onShare} loading={sharing} fullWidth />
         {notice ? (
           <Text variant="caption" color="textSecondary" align="center" accessibilityLiveRegion="polite">
             {notice}
@@ -88,13 +90,13 @@ export default function Result() {
           padding="lg"
           style={styles.row}
           onPress={() => router.push('/today')}
-          accessibilityLabel={`오늘의 운세, ${dateLabel(today.date)}, ${today.keyword}. 자세히 보기`}
+          accessibilityLabel={`${t.today.title}, ${t.common.date(today.date)}, ${today.keyword}. ${t.common.more}`}
         >
           <Text variant="heading">☀️</Text>
           <View style={styles.rowBody}>
-            <Text variant="bodyStrong">오늘의 운세</Text>
+            <Text variant="bodyStrong">{t.today.title}</Text>
             <Text variant="caption" color="textSecondary">
-              {dateLabel(today.date)} · {today.keyword}
+              {t.common.date(today.date)} · {today.keyword}
             </Text>
           </View>
           <Text color="textMuted" style={styles.chevron}>›</Text>
@@ -102,14 +104,14 @@ export default function Result() {
       ) : null}
 
       <View style={styles.section}>
-        <Text variant="heading">테마별 풀이</Text>
+        <Text variant="heading">{t.result.themes}</Text>
         {main.map((r) => (
           <ThemeRow key={r.theme.theme_id} result={r} onPress={() => openTheme(r.theme.theme_id)} />
         ))}
       </View>
 
       <View style={styles.section}>
-        <Text variant="heading">보너스 카드</Text>
+        <Text variant="heading">{t.result.bonus}</Text>
         {/* 19금 카드는 히든 카드가 있던 자리(맨 뒤)에서 뒤집히도록 뒤로 보낸다 */}
         {[...result.bonus].sort((a, b) => Number(a.theme.adult) - Number(b.theme.adult)).map((r) =>
           r.theme.adult ? (
@@ -122,7 +124,7 @@ export default function Result() {
         )}
         {settings.adult ? (
           <Button
-            label="🙈 히든 카드 다시 덮기"
+            label={t.result.coverAgain}
             variant="ghost"
             size="md"
             onPress={() => {
@@ -143,7 +145,7 @@ export default function Result() {
       <AdBanner />
 
       <Button
-        label="정보 수정하기"
+        label={t.result.edit}
         variant="secondary"
         onPress={() => router.push({ pathname: '/', params: { edit: '1' } })}
         fullWidth
@@ -153,9 +155,10 @@ export default function Result() {
 }
 
 function ThemeRow({ result: r, onPress }: { result: ThemeResult; onPress: () => void }) {
-  const rank = rankLabel(r.percentile);
+  const { t } = useI18n();
+  const rank = rankLabel(r.percentile, t);
   return (
-    <Card variant="outlined" padding="lg" style={styles.row} onPress={onPress} accessibilityLabel={`${r.theme.name} ${r.grade.grade}등급, ${r.grade.title}. 자세히 보기`}>
+    <Card variant="outlined" padding="lg" style={styles.row} onPress={onPress} accessibilityLabel={`${r.theme.name} ${t.common.grade(r.grade.grade)}, ${r.grade.title}. ${t.common.more}`}>
       <View style={[styles.dot, { backgroundColor: themeColor[r.theme.theme_id as ThemeId] }]} />
       <View style={styles.rowBody}>
         <View style={styles.rowHead}>

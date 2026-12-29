@@ -3,6 +3,7 @@
  * 웹 구현과 설명은 firstPaint.web.ts
  */
 export const PRERENDER_ONBOARDING: boolean = false;
-export const RETURNING_CLASS = 'returning';
-export const returningScript = '';
+export const COVER_CLASS = 'cover';
+export const coverScript = '';
 export function revealRoot(): void {}
+export function setDocumentLocale(_locale: string, _title: string): void {}

@@ -1,9 +1,10 @@
 {
-  "version": "2026-12-15T06:29:26.961Z",
+  "version": "2026-12-29T07:04:36.915Z",
   "themes": [
     {
       "theme_id": "mental",
       "name": "멘탈력",
+      "name_en": "Grit",
       "emoji": "🧠",
       "group": "main",
       "adult": false,
@@ -15,7 +16,10 @@
           "max_score": 100,
           "title": "강철멘탈",
           "oneliner": "멘탈이 아니라 방탄유리예요.",
-          "description": "일간이 단단하고 받쳐주는 기운이 많아 웬만한 일엔 흔들리지 않아요. 남들 멘붕할 때 혼자 점심 메뉴 고민하는 타입."
+          "description": "일간이 단단하고 받쳐주는 기운이 많아 웬만한 일엔 흔들리지 않아요. 남들 멘붕할 때 혼자 점심 메뉴 고민하는 타입.",
+          "title_en": "Nerves of Steel",
+          "oneliner_en": "That's not a mind, that's bulletproof glass.",
+          "description_en": "Your core is solid and well supported, so very little shakes you. While everyone else melts down, you're deciding what to have for lunch."
         },
         {
           "grade": "A",
@@ -23,7 +27,10 @@
           "max_score": 89,
           "title": "회복탄력 장인",
           "oneliner": "흔들려도 자고 나면 리셋.",
-          "description": "상처는 받지만 회복이 빨라요. 웬만한 일은 잠 한숨, 맛있는 거 한 끼면 해결돼요."
+          "description": "상처는 받지만 회복이 빨라요. 웬만한 일은 잠 한숨, 맛있는 거 한 끼면 해결돼요.",
+          "title_en": "Bounce-Back Pro",
+          "oneliner_en": "Wobble today, factory reset by morning.",
+          "description_en": "You do get hurt, but you recover fast. One good nap and one good meal fix most things."
         },
         {
           "grade": "B",
@@ -31,7 +38,10 @@
           "max_score": 74,
           "title": "평균 멘탈",
           "oneliner": "멘탈 보통, 단 월요일 제외.",
-          "description": "대체로 괜찮지만 쌓아두다 한 번에 터지는 편이에요. 중간중간 환기가 필요해요."
+          "description": "대체로 괜찮지만 쌓아두다 한 번에 터지는 편이에요. 중간중간 환기가 필요해요.",
+          "title_en": "Mostly Fine",
+          "oneliner_en": "Stable, Mondays excluded.",
+          "description_en": "You're okay most of the time, but you bottle things up until they all pop at once. Schedule some fresh air."
         },
         {
           "grade": "C",
@@ -39,7 +49,10 @@
           "max_score": 44,
           "title": "유리멘탈 주의보",
           "oneliner": "카톡 '1' 하나에 하루 기분이 좌우돼요.",
-          "description": "주변 기운에 영향을 많이 받아요. 대신 남의 감정을 누구보다 빨리 알아채는 공감 능력자예요."
+          "description": "주변 기운에 영향을 많이 받아요. 대신 남의 감정을 누구보다 빨리 알아채는 공감 능력자예요.",
+          "title_en": "Handle With Care",
+          "oneliner_en": "One \"seen\" with no reply can ruin your day.",
+          "description_en": "You soak up the mood around you. The upside: you notice how people feel before they do."
         },
         {
           "grade": "D",
@@ -47,7 +60,10 @@
           "max_score": 19,
           "title": "두부멘탈",
           "oneliner": "살살 다뤄주세요, 파손 주의.",
-          "description": "예민한 만큼 섬세해요. 혼자 충전하는 시간이 꼭 필요한 타입이에요."
+          "description": "예민한 만큼 섬세해요. 혼자 충전하는 시간이 꼭 필요한 타입이에요.",
+          "title_en": "Soft as Tofu",
+          "oneliner_en": "Fragile. This side up.",
+          "description_en": "You're as delicate as you are perceptive. Recharging alone isn't optional for you."
         }
       ],
       "weights": {
@@ -61,6 +77,7 @@
     {
       "theme_id": "inbok",
       "name": "인복",
+      "name_en": "Allies",
       "emoji": "🤝",
       "group": "main",
       "adult": false,
@@ -72,7 +89,10 @@
           "max_score": 100,
           "title": "인간 로또",
           "oneliner": "가는 곳마다 귀인이 대기 중.",
-          "description": "귀인의 기운과 인성이 받쳐줘서 위기 때마다 꼭 누군가 손을 내밀어줘요. 전생에 나라를 구했을지도."
+          "description": "귀인의 기운과 인성이 받쳐줘서 위기 때마다 꼭 누군가 손을 내밀어줘요. 전생에 나라를 구했을지도.",
+          "title_en": "Human Lottery Ticket",
+          "oneliner_en": "Wherever you go, a guardian angel is on shift.",
+          "description_en": "Helpful energy surrounds you, so someone always reaches out right when it counts. You must have saved a kingdom in a past life."
         },
         {
           "grade": "A",
@@ -80,7 +100,10 @@
           "max_score": 89,
           "title": "든든한 빽 보유",
           "oneliner": "결정적 순간에 누가 꼭 나타나요.",
-          "description": "평소엔 몰라도 중요한 순간마다 도와주는 사람이 있어요. 인맥 관리만 잘하면 복이 배가 돼요."
+          "description": "평소엔 몰라도 중요한 순간마다 도와주는 사람이 있어요. 인맥 관리만 잘하면 복이 배가 돼요.",
+          "title_en": "Friends in High Places",
+          "oneliner_en": "Someone always shows up at the key moment.",
+          "description_en": "You may not notice day to day, but help arrives when it matters. Keep in touch with people and your luck doubles."
         },
         {
           "grade": "B",
@@ -88,7 +111,10 @@
           "max_score": 74,
           "title": "주고받는 인연",
           "oneliner": "준 만큼 돌아오는 정직한 인복.",
-          "description": "내가 먼저 베풀면 그만큼 돌아와요. 관계의 저울이 공평한 타입이에요."
+          "description": "내가 먼저 베풀면 그만큼 돌아와요. 관계의 저울이 공평한 타입이에요.",
+          "title_en": "Fair Trade",
+          "oneliner_en": "You get back exactly what you give.",
+          "description_en": "Be generous first and it comes right back to you. Your relationships run on a well-balanced scale."
         },
         {
           "grade": "C",
@@ -96,7 +122,10 @@
           "max_score": 44,
           "title": "자수성가형",
           "oneliner": "내 편은 내가 만든다.",
-          "description": "도움받기보다 스스로 해결하는 게 익숙해요. 대신 한번 맺은 인연은 오래가요."
+          "description": "도움받기보다 스스로 해결하는 게 익숙해요. 대신 한번 맺은 인연은 오래가요.",
+          "title_en": "Self-Made",
+          "oneliner_en": "You build your own team.",
+          "description_en": "You're more used to solving things than asking for help. But once you bond with someone, it lasts."
         },
         {
           "grade": "D",
@@ -104,7 +133,10 @@
           "max_score": 19,
           "title": "솔로 플레이어",
           "oneliner": "혼자서도 잘해요, 진짜로.",
-          "description": "남에게 기대기 어려운 만큼 독립심이 강해요. 사람보다 실력이 빽이에요."
+          "description": "남에게 기대기 어려운 만큼 독립심이 강해요. 사람보다 실력이 빽이에요.",
+          "title_en": "Solo Player",
+          "oneliner_en": "Doing fine alone. No, really.",
+          "description_en": "Leaning on others isn't your thing, so you grew a serious independent streak. Your skills are your connections."
         }
       ],
       "weights": {
@@ -117,6 +149,7 @@
     {
       "theme_id": "money",
       "name": "돈복",
+      "name_en": "Money",
       "emoji": "💰",
       "group": "main",
       "adult": false,
@@ -128,7 +161,10 @@
           "max_score": 100,
           "title": "걸어다니는 ATM",
           "oneliner": "돈이 알아서 찾아오는 체질.",
-          "description": "재물의 기운이 튼튼하고 재능이 돈으로 바뀌는 구조예요. 손대는 일마다 돈 냄새가 나요."
+          "description": "재물의 기운이 튼튼하고 재능이 돈으로 바뀌는 구조예요. 손대는 일마다 돈 냄새가 나요.",
+          "title_en": "Walking ATM",
+          "oneliner_en": "Money knows where you live.",
+          "description_en": "Your wealth energy is strong, and your talents turn into cash. Everything you touch smells faintly of profit."
         },
         {
           "grade": "A",
@@ -136,7 +172,10 @@
           "max_score": 89,
           "title": "알뜰 부자",
           "oneliner": "모으는 재주에 불리는 감각까지.",
-          "description": "큰돈이 한 번에 오진 않아도 차곡차곡 쌓이는 타입이에요. 시간이 내 편이에요."
+          "description": "큰돈이 한 번에 오진 않아도 차곡차곡 쌓이는 타입이에요. 시간이 내 편이에요.",
+          "title_en": "Quietly Loaded",
+          "oneliner_en": "Good at saving, better at growing it.",
+          "description_en": "No overnight jackpot, just a pile that keeps getting taller. Time is on your side."
         },
         {
           "grade": "B",
@@ -144,7 +183,10 @@
           "max_score": 74,
           "title": "월급 수호자",
           "oneliner": "들어온 만큼은 지켜내요.",
-          "description": "대박은 없어도 쪽박도 없어요. 안정적인 흐름이 강점이에요."
+          "description": "대박은 없어도 쪽박도 없어요. 안정적인 흐름이 강점이에요.",
+          "title_en": "Paycheck Guardian",
+          "oneliner_en": "What comes in, stays in.",
+          "description_en": "No jackpots, but no disasters either. Steady flow is your superpower."
         },
         {
           "grade": "C",
@@ -152,7 +194,10 @@
           "max_score": 44,
           "title": "텅장 위험군",
           "oneliner": "통장은 돈이 스쳐 가는 정거장.",
-          "description": "버는 만큼 나가는 흐름이에요. 월급날 바로 빠져나가는 자동이체 저축이 답이에요."
+          "description": "버는 만큼 나가는 흐름이에요. 월급날 바로 빠져나가는 자동이체 저축이 답이에요.",
+          "title_en": "Balance: Pending",
+          "oneliner_en": "Your account is just a layover for money.",
+          "description_en": "It leaves as fast as it lands. Auto-transfer to savings on payday, before you see it."
         },
         {
           "grade": "D",
@@ -160,7 +205,10 @@
           "max_score": 19,
           "title": "시발비용 전문가",
           "oneliner": "스트레스 = 결제 버튼.",
-          "description": "돈보다 경험에 쓰는 체질이에요. 지갑 열기 전에 장바구니에 하루 묵혀두기 추천."
+          "description": "돈보다 경험에 쓰는 체질이에요. 지갑 열기 전에 장바구니에 하루 묵혀두기 추천.",
+          "title_en": "Retail Therapist",
+          "oneliner_en": "Stress = Buy Now.",
+          "description_en": "You're built to spend on experiences, not hoard cash. Let it sit in the cart overnight first."
         }
       ],
       "weights": {
@@ -173,6 +221,7 @@
     {
       "theme_id": "love",
       "name": "연애력",
+      "name_en": "Love",
       "emoji": "💘",
       "group": "main",
       "adult": false,
@@ -184,7 +233,10 @@
           "max_score": 100,
           "title": "걸어다니는 도화살",
           "oneliner": "가만히 있어도 연락이 와요.",
-          "description": "타고난 매력의 기운이 강해서 본인만 모르게 인기가 많아요. 고르는 게 고민인 타입."
+          "description": "타고난 매력의 기운이 강해서 본인만 모르게 인기가 많아요. 고르는 게 고민인 타입.",
+          "title_en": "Walking Heart-Eyes",
+          "oneliner_en": "Your phone lights up on its own.",
+          "description_en": "You were born magnetic, and you're the only one who hasn't noticed. Your real problem is choosing."
         },
         {
           "grade": "A",
@@ -192,7 +244,10 @@
           "max_score": 89,
           "title": "밀당 고수",
           "oneliner": "당길 때와 놓을 때를 아는 사람.",
-          "description": "연애 감각이 좋아서 관계를 주도해요. 썸은 길게, 연애는 확실하게."
+          "description": "연애 감각이 좋아서 관계를 주도해요. 썸은 길게, 연애는 확실하게.",
+          "title_en": "Master of the Chase",
+          "oneliner_en": "Knows when to pull and when to let go.",
+          "description_en": "You have great romantic instincts and tend to set the pace. Slow-burn flirting, zero-doubt dating."
         },
         {
           "grade": "B",
@@ -200,7 +255,10 @@
           "max_score": 74,
           "title": "스며드는 매력",
           "oneliner": "첫인상보다 두 번째 만남이 강해요.",
-          "description": "알면 알수록 빠지게 되는 타입이에요. 첫 만남에서 포기하지 마세요."
+          "description": "알면 알수록 빠지게 되는 타입이에요. 첫 만남에서 포기하지 마세요.",
+          "title_en": "Slow Burn",
+          "oneliner_en": "The second date is where you win.",
+          "description_en": "The more people know you, the harder they fall. Don't write yourself off after the first meeting."
         },
         {
           "grade": "C",
@@ -208,7 +266,10 @@
           "max_score": 44,
           "title": "철벽 수비수",
           "oneliner": "관심 있어도 티가 안 나는 게 문제.",
-          "description": "마음은 있는데 표현이 서툴러요. 먼저 웃어주기만 해도 확률이 두 배."
+          "description": "마음은 있는데 표현이 서툴러요. 먼저 웃어주기만 해도 확률이 두 배.",
+          "title_en": "Professional Goalkeeper",
+          "oneliner_en": "You like them. They have no idea.",
+          "description_en": "The feelings are there, the signals are not. Just smiling first doubles your odds."
         },
         {
           "grade": "D",
@@ -216,7 +277,10 @@
           "max_score": 19,
           "title": "연애세포 휴면 중",
           "oneliner": "깨우면 일어나긴 해요.",
-          "description": "지금은 연애보다 내 삶이 더 재밌는 시기예요. 때가 오면 한 번에 깊게 빠지는 타입."
+          "description": "지금은 연애보다 내 삶이 더 재밌는 시기예요. 때가 오면 한 번에 깊게 빠지는 타입.",
+          "title_en": "Heart on Airplane Mode",
+          "oneliner_en": "It does turn back on. Eventually.",
+          "description_en": "Right now your own life is more fun than dating. When the time comes, you'll fall once and fall deep."
         }
       ],
       "weights": {
@@ -229,6 +293,7 @@
     {
       "theme_id": "work",
       "name": "일잘러력",
+      "name_en": "Work",
       "emoji": "💼",
       "group": "main",
       "adult": false,
@@ -240,7 +305,10 @@
           "max_score": 100,
           "title": "육각형 일잘러",
           "oneliner": "회사가 놓치면 안 되는 사람.",
-          "description": "책임감과 실행력이 함께 받쳐주는 구조예요. 어디서든 에이스 소리 들어요."
+          "description": "책임감과 실행력이 함께 받쳐주는 구조예요. 어디서든 에이스 소리 들어요.",
+          "title_en": "The Full Package",
+          "oneliner_en": "The one your company can't afford to lose.",
+          "description_en": "Responsibility and drive, both fully loaded. You're the ace wherever you go."
         },
         {
           "grade": "A",
@@ -248,7 +316,10 @@
           "max_score": 89,
           "title": "믿고 맡기는 에이스",
           "oneliner": "맡기면 기대 이상으로 돌려줘요.",
-          "description": "꼼꼼함과 센스를 다 갖췄어요. 일복도 많은 게 함정."
+          "description": "꼼꼼함과 센스를 다 갖췄어요. 일복도 많은 게 함정.",
+          "title_en": "Safe Pair of Hands",
+          "oneliner_en": "Hand it over, get back more than you asked for.",
+          "description_en": "Careful and clever in equal measure. The catch: more work keeps finding you."
         },
         {
           "grade": "B",
@@ -256,7 +327,10 @@
           "max_score": 74,
           "title": "1인분 확실",
           "oneliner": "칼퇴할 자격이 있는 사람.",
-          "description": "맡은 일은 깔끔하게 끝내요. 워라밸 지키는 현명한 일잘러."
+          "description": "맡은 일은 깔끔하게 끝내요. 워라밸 지키는 현명한 일잘러.",
+          "title_en": "Solid Contributor",
+          "oneliner_en": "Has earned the right to leave on time.",
+          "description_en": "You finish what's yours, cleanly. A wise worker who actually has a life."
         },
         {
           "grade": "C",
@@ -264,7 +338,10 @@
           "max_score": 44,
           "title": "몰입형",
           "oneliner": "꽂히면 천재, 아니면 딴생각.",
-          "description": "관심사에 따라 성과 편차가 커요. 좋아하는 일을 찾으면 판이 바뀌어요."
+          "description": "관심사에 따라 성과 편차가 커요. 좋아하는 일을 찾으면 판이 바뀌어요.",
+          "title_en": "Hyperfocus Mode",
+          "oneliner_en": "Genius when hooked. Elsewhere when not.",
+          "description_en": "Your results swing with your interest. Find work you love and the whole game changes."
         },
         {
           "grade": "D",
@@ -272,7 +349,10 @@
           "max_score": 19,
           "title": "자유로운 영혼",
           "oneliner": "회사보다 내 일이 맞는 사람.",
-          "description": "조직의 규칙과는 잘 안 맞아요. 프리랜서나 창업 기질이 숨어 있어요."
+          "description": "조직의 규칙과는 잘 안 맞아요. 프리랜서나 창업 기질이 숨어 있어요.",
+          "title_en": "Free Spirit",
+          "oneliner_en": "Less corporate ladder, more own boss.",
+          "description_en": "Office rules and you don't get along. There's a freelancer or founder hiding in there."
         }
       ],
       "weights": {
@@ -285,6 +365,7 @@
     {
       "theme_id": "insa",
       "name": "인싸력",
+      "name_en": "Social",
       "emoji": "🎉",
       "group": "main",
       "adult": false,
@@ -296,7 +377,10 @@
           "max_score": 100,
           "title": "핵인싸",
           "oneliner": "등장하면 분위기가 바뀌어요.",
-          "description": "표현력과 친화력이 모두 강해요. 처음 본 사람과도 10분이면 친구."
+          "description": "표현력과 친화력이 모두 강해요. 처음 본 사람과도 10분이면 친구.",
+          "title_en": "Main Character",
+          "oneliner_en": "The room changes when you walk in.",
+          "description_en": "Expressive and friendly, both at full volume. Strangers become friends in ten minutes."
         },
         {
           "grade": "A",
@@ -304,7 +388,10 @@
           "max_score": 89,
           "title": "분위기 메이커",
           "oneliner": "죽은 단톡방도 살려내요.",
-          "description": "모임마다 꼭 불리는 사람이에요. 다만 가끔은 혼자 쉬는 시간도 챙기세요."
+          "description": "모임마다 꼭 불리는 사람이에요. 다만 가끔은 혼자 쉬는 시간도 챙기세요.",
+          "title_en": "Life of the Party",
+          "oneliner_en": "Can revive a dead group chat.",
+          "description_en": "You're on every guest list. Just remember to save an evening for yourself."
         },
         {
           "grade": "B",
@@ -312,7 +399,10 @@
           "max_score": 74,
           "title": "선택적 인싸",
           "oneliner": "친한 사람 앞에서만 텐션 MAX.",
-          "description": "낯은 가리지만 마음 열면 누구보다 웃겨요. 반전 매력 담당."
+          "description": "낯은 가리지만 마음 열면 누구보다 웃겨요. 반전 매력 담당.",
+          "title_en": "Selective Extrovert",
+          "oneliner_en": "Max volume, close friends only.",
+          "description_en": "Shy at first, funnier than anyone once you warm up. You're the plot twist."
         },
         {
           "grade": "C",
@@ -320,7 +410,10 @@
           "max_score": 44,
           "title": "소수정예",
           "oneliner": "친구는 적어도 다 찐친.",
-          "description": "넓은 관계보다 깊은 관계를 좋아해요. 의리 하나는 최고."
+          "description": "넓은 관계보다 깊은 관계를 좋아해요. 의리 하나는 최고.",
+          "title_en": "Inner Circle Only",
+          "oneliner_en": "Few friends, all of them real.",
+          "description_en": "You prefer deep over wide. When it comes to loyalty, nobody beats you."
         },
         {
           "grade": "D",
@@ -328,7 +421,10 @@
           "max_score": 19,
           "title": "프로 집순이·집돌이",
           "oneliner": "약속 취소 문자에 행복해져요.",
-          "description": "혼자 있을 때 에너지가 차는 타입이에요. 이불 속이 제일 안전해요."
+          "description": "혼자 있을 때 에너지가 차는 타입이에요. 이불 속이 제일 안전해요.",
+          "title_en": "Certified Homebody",
+          "oneliner_en": "A cancelled plan is a love language.",
+          "description_en": "You recharge alone. Under the blanket is the safest place on earth."
         }
       ],
       "weights": {
@@ -341,6 +437,7 @@
     {
       "theme_id": "pervert",
       "name": "변태력",
+      "name_en": "Spice",
       "emoji": "😈",
       "group": "bonus",
       "adult": true,
@@ -352,7 +449,10 @@
           "max_score": 100,
           "title": "19금 필터 해제",
           "oneliner": "걸어 다니는 19금 필터 해제 버튼.",
-          "description": "도화·홍염에 대담한 상관까지 겹쳐 끼가 넘쳐요. 당신의 검색 기록은 국가기밀급."
+          "description": "도화·홍염에 대담한 상관까지 겹쳐 끼가 넘쳐요. 당신의 검색 기록은 국가기밀급.",
+          "title_en": "Filter: Off",
+          "oneliner_en": "A walking 18+ content warning.",
+          "description_en": "Charm, allure and zero shyness, all stacked together. Your search history is a matter of national security."
         },
         {
           "grade": "A",
@@ -360,7 +460,10 @@
           "max_score": 89,
           "title": "낮저밤이",
           "oneliner": "낮엔 사회인, 밤엔 다른 사람.",
-          "description": "겉으론 멀쩡한데 분위기만 잡히면 숨겨둔 면이 나와요. 반전의 정석."
+          "description": "겉으론 멀쩡한데 분위기만 잡히면 숨겨둔 면이 나와요. 반전의 정석.",
+          "title_en": "Office by Day",
+          "oneliner_en": "Respectable at 9 a.m., someone else by midnight.",
+          "description_en": "Perfectly normal on the outside, but set the mood and another side clocks in. A textbook plot twist."
         },
         {
           "grade": "B",
@@ -368,7 +471,10 @@
           "max_score": 74,
           "title": "리드 당하는 반전형",
           "oneliner": "상대가 리드하면 의외로 잘 따라가요.",
-          "description": "먼저 나서진 않지만 거절도 안 해요. 열린 마음의 소유자."
+          "description": "먼저 나서진 않지만 거절도 안 해요. 열린 마음의 소유자.",
+          "title_en": "Surprisingly Agreeable",
+          "oneliner_en": "Won't lead, but follows suspiciously well.",
+          "description_en": "You never make the first move, and you never quite say no to a good idea. An open mind, truly."
         },
         {
           "grade": "C",
@@ -376,7 +482,10 @@
           "max_score": 44,
           "title": "분위기 타는 타입",
           "oneliner": "\"불 끌까?\"까지는 말할 수 있어요.",
-          "description": "분위기와 술 한잔이 있어야 시동이 걸려요. 무드가 전부인 타입."
+          "description": "분위기와 술 한잔이 있어야 시동이 걸려요. 무드가 전부인 타입.",
+          "title_en": "Mood Dependent",
+          "oneliner_en": "Can get as far as \"should I get the lights?\"",
+          "description_en": "You need ambience and maybe one drink to start the engine. For you, mood is everything."
         },
         {
           "grade": "D",
@@ -384,7 +493,10 @@
           "max_score": 19,
           "title": "청정구역",
           "oneliner": "손만 잡아도 혈압 상승.",
-          "description": "순수 그 자체예요. 이 결과 보고 얼굴 빨개졌다면 정답."
+          "description": "순수 그 자체예요. 이 결과 보고 얼굴 빨개졌다면 정답.",
+          "title_en": "Pure as Snow",
+          "oneliner_en": "Blood pressure spikes at hand-holding.",
+          "description_en": "Innocence itself. If you're blushing at this result, it's accurate."
         }
       ],
       "weights": {
@@ -400,6 +512,7 @@
     {
       "theme_id": "yeokma",
       "name": "역마력",
+      "name_en": "Wander",
       "emoji": "✈️",
       "group": "bonus",
       "adult": false,
@@ -411,7 +524,10 @@
           "max_score": 100,
           "title": "인간 캐리어",
           "oneliner": "한곳에 3개월이면 몸이 근질근질.",
-          "description": "역마의 기운이 강해 이동과 변화 속에서 운이 열려요. 해외 생활도 잘 맞아요."
+          "description": "역마의 기운이 강해 이동과 변화 속에서 운이 열려요. 해외 생활도 잘 맞아요.",
+          "title_en": "Human Suitcase",
+          "oneliner_en": "Three months in one place and you start to itch.",
+          "description_en": "You carry strong travel energy, and your luck opens up when you move. Living abroad would suit you."
         },
         {
           "grade": "A",
@@ -419,7 +535,10 @@
           "max_score": 89,
           "title": "주말 탈출러",
           "oneliner": "금요일 퇴근길에 이미 비행기표 검색 중.",
-          "description": "새로운 곳에서 에너지를 충전해요. 여행 계획이 곧 삶의 낙."
+          "description": "새로운 곳에서 에너지를 충전해요. 여행 계획이 곧 삶의 낙.",
+          "title_en": "Weekend Escapee",
+          "oneliner_en": "Browsing flights before Friday is even over.",
+          "description_en": "New places charge your battery. Planning the next trip is half the joy of living."
         },
         {
           "grade": "B",
@@ -427,7 +546,10 @@
           "max_score": 74,
           "title": "여행도 좋고 집도 좋아",
           "oneliner": "떠나는 것도 좋지만 돌아오는 게 더 좋아요.",
-          "description": "적당히 나가고 적당히 쉬는 균형형이에요."
+          "description": "적당히 나가고 적당히 쉬는 균형형이에요.",
+          "title_en": "Home and Away",
+          "oneliner_en": "Leaving is nice. Coming back is nicer.",
+          "description_en": "You go out enough and rest enough. Nicely balanced."
         },
         {
           "grade": "C",
@@ -435,7 +557,10 @@
           "max_score": 44,
           "title": "동네 탐험가",
           "oneliner": "멀리보다 깊게, 동네 맛집은 내가 다 알아요.",
-          "description": "익숙한 곳에서 안정감을 느껴요. 단골집이 곧 내 영역."
+          "description": "익숙한 곳에서 안정감을 느껴요. 단골집이 곧 내 영역.",
+          "title_en": "Neighborhood Explorer",
+          "oneliner_en": "Not far, but deep. You know every good spot nearby.",
+          "description_en": "Familiar places calm you down. Your regular spots are your territory."
         },
         {
           "grade": "D",
@@ -443,7 +568,10 @@
           "max_score": 19,
           "title": "붙박이장",
           "oneliner": "이불 밖은 위험해.",
-          "description": "한자리에 뿌리내릴수록 운이 쌓이는 타입이에요. 집이 최고의 여행지."
+          "description": "한자리에 뿌리내릴수록 운이 쌓이는 타입이에요. 집이 최고의 여행지.",
+          "title_en": "Built-In Furniture",
+          "oneliner_en": "It's dangerous out there, beyond the blanket.",
+          "description_en": "The deeper your roots, the better your luck. Home is the best destination."
         }
       ],
       "weights": {
@@ -463,7 +591,12 @@
       "total": "나와 비슷한 사람과 엮이는 날. 손잡으면 두 배, 싸우면 반토막.",
       "money": "더치페이가 정답인 날.",
       "love": "친구 같은 편안함이 오늘의 매력 포인트.",
-      "work": "동료와 손발이 척척 맞아요."
+      "work": "동료와 손발이 척척 맞아요.",
+      "keyword_en": "Teamwork",
+      "total_en": "You'll cross paths with someone just like you. Join hands and it doubles, argue and it halves.",
+      "money_en": "Splitting the bill is the right answer.",
+      "love_en": "Easy, friend-like comfort is your charm today.",
+      "work_en": "You and your teammates are perfectly in sync."
     },
     {
       "ten_god": "겁재",
@@ -472,7 +605,12 @@
       "total": "승부욕이 불타는 날. 단, 지갑은 단단히 잠그세요.",
       "money": "충동구매 주의보 🚨",
       "love": "괜한 질투로 오해 만들지 않기.",
-      "work": "혼자 밀어붙이면 되지만 팀플은 조심."
+      "work": "혼자 밀어붙이면 되지만 팀플은 조심.",
+      "keyword_en": "Rivalry & Spending",
+      "total_en": "Your competitive side is on fire. Keep your wallet closed.",
+      "money_en": "Impulse-buy alert 🚨",
+      "love_en": "Don't let petty jealousy start a misunderstanding.",
+      "work_en": "Solo pushes work out. Be careful with group projects."
     },
     {
       "ten_god": "식신",
@@ -481,7 +619,12 @@
       "total": "먹을 복 터지는 날. 여유롭게 즐기세요.",
       "money": "쿠폰·이벤트 같은 소소한 행운.",
       "love": "맛집 데이트 강추.",
-      "work": "아이디어가 술술 나와요."
+      "work": "아이디어가 술술 나와요.",
+      "keyword_en": "Ease & Good Food",
+      "total_en": "A lucky day for eating well. Take it slow and enjoy.",
+      "money_en": "Small wins, like coupons and freebies.",
+      "love_en": "A dinner date is highly recommended.",
+      "work_en": "Ideas just keep flowing."
     },
     {
       "ten_god": "상관",
@@ -490,7 +633,12 @@
       "total": "말빨이 서는 날. 대신 말실수는 조심.",
       "money": "말로 버는 날, 협상에 유리해요.",
       "love": "솔직함이 매력, 선은 지키기.",
-      "work": "윗사람과 부딪히지 않게 한 템포 쉬기."
+      "work": "윗사람과 부딪히지 않게 한 템포 쉬기.",
+      "keyword_en": "Big Talk, Small Slips",
+      "total_en": "You're persuasive today. Just watch what slips out.",
+      "money_en": "Your words earn money. Good day to negotiate.",
+      "love_en": "Honesty is attractive, up to a point.",
+      "work_en": "Pause a beat before you clash with the boss."
     },
     {
       "ten_god": "편재",
@@ -499,7 +647,12 @@
       "total": "움직일수록 돈이 붙는 날.",
       "money": "뜻밖의 수입을 기대해봐도 좋아요.",
       "love": "새로운 만남 운 상승.",
-      "work": "외근·미팅에서 성과가 나요."
+      "work": "외근·미팅에서 성과가 나요.",
+      "keyword_en": "Action & Windfalls",
+      "total_en": "The more you move, the more money sticks.",
+      "money_en": "Unexpected income is not off the table.",
+      "love_en": "Luck is up for meeting someone new.",
+      "work_en": "Meetings and field work pay off."
     },
     {
       "ten_god": "정재",
@@ -508,7 +661,12 @@
       "total": "꾸준함이 보상받는 날.",
       "money": "저축하고 가계부 정리하기 좋은 날.",
       "love": "안정적인 관계에 확신이 생겨요.",
-      "work": "꼼꼼함이 인정받아요."
+      "work": "꼼꼼함이 인정받아요.",
+      "keyword_en": "Steady & Sincere",
+      "total_en": "A day when consistency gets rewarded.",
+      "money_en": "Great day to save and sort out your budget.",
+      "love_en": "You feel sure about a stable relationship.",
+      "work_en": "Your attention to detail gets noticed."
     },
     {
       "ten_god": "편관",
@@ -517,7 +675,12 @@
       "total": "압박이 와도 버티면 성장하는 날.",
       "money": "큰 지출 결정은 미뤄두기.",
       "love": "오늘은 밀당보다 직진.",
-      "work": "급한 일이 몰릴 수 있어요."
+      "work": "급한 일이 몰릴 수 있어요.",
+      "keyword_en": "Pressure & Challenge",
+      "total_en": "Pressure may come, but holding on makes you grow.",
+      "money_en": "Put off big spending decisions.",
+      "love_en": "Skip the games and be direct today.",
+      "work_en": "Urgent tasks may pile up."
     },
     {
       "ten_god": "정관",
@@ -526,7 +689,12 @@
       "total": "인정받는 날. 원칙대로 가면 이겨요.",
       "money": "계획대로만 쓰면 문제없어요.",
       "love": "진지한 대화를 나누기 좋은 날.",
-      "work": "평가·발표에 유리해요."
+      "work": "평가·발표에 유리해요.",
+      "keyword_en": "Recognition & Rules",
+      "total_en": "You get recognized today. Play by the book and you win.",
+      "money_en": "Stick to the plan and you'll be fine.",
+      "love_en": "A good day for a serious conversation.",
+      "work_en": "Reviews and presentations go your way."
     },
     {
       "ten_god": "편인",
@@ -535,7 +703,12 @@
       "total": "생각이 많아지는 날. 직감을 믿어보세요.",
       "money": "투자 판단은 내일로 미루기.",
       "love": "혼자만의 시간이 필요할지도.",
-      "work": "기획·리서치에 몰입하기 좋아요."
+      "work": "기획·리서치에 몰입하기 좋아요.",
+      "keyword_en": "Intuition & Focus",
+      "total_en": "A lot on your mind today. Trust your gut.",
+      "money_en": "Leave investment decisions for tomorrow.",
+      "love_en": "You might need some time alone.",
+      "work_en": "Great for planning and deep research."
     },
     {
       "ten_god": "정인",
@@ -544,7 +717,12 @@
       "total": "도와주는 사람이 나타나는 날.",
       "money": "선물이나 도움이 들어올 운.",
       "love": "따뜻한 연락이 올지도 몰라요.",
-      "work": "배우고 공부하기 좋은 날."
+      "work": "배우고 공부하기 좋은 날.",
+      "keyword_en": "Support & Learning",
+      "total_en": "Someone turns up to help you today.",
+      "money_en": "A gift or a helping hand may come in.",
+      "love_en": "A warm message might be on its way.",
+      "work_en": "A good day to learn and study."
     }
   ],
   "factors": [

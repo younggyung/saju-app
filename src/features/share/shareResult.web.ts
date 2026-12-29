@@ -14,7 +14,7 @@ export function appUrl(): string | undefined {
  * 웹: view-shot이 동작하지 않으므로 이미지 대신 문구 + 링크를 공유한다.
  * 1) Web Share API (모바일 브라우저) → 2) 클립보드 복사 → 3) 둘 다 안 되면 unavailable
  */
-export async function shareResult(_target: RefObject<ComponentRef<typeof View> | null>, text: string): Promise<ShareOutcome> {
+export async function shareResult(_target: RefObject<ComponentRef<typeof View> | null>, text: string, _dialogTitle: string): Promise<ShareOutcome> {
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {
       await navigator.share({ text });

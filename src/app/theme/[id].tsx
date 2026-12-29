@@ -2,6 +2,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Badge, Button, Card, Mascot, Text, color, space, themeColor, type Grade, type MascotMood, type ThemeId } from '@/design';
+import { useI18n } from '@/i18n';
 import { rankLabel } from '@/features/result/format';
 import { useAnalysis } from '@/features/result/useAnalysis';
 import { themeReasons } from '@/features/theme/reasons';
@@ -11,6 +12,7 @@ const MOOD_BY_GRADE: Record<string, MascotMood> = { S: 'happy', A: 'happy', B: '
 /** 테마 상세: 내 등급 풀이 + 근거(어떤 기운이 올리고 깎았나) + 다른 등급 미리보기 */
 export default function ThemeDetail() {
   const router = useRouter();
+  const { t } = useI18n();
   const { id } = useLocalSearchParams<{ id: string }>();
   const state = useAnalysis();
 
@@ -21,15 +23,15 @@ export default function ThemeDetail() {
   if (!r) return <Redirect href="/result" />;
 
   const accent = themeColor[r.theme.theme_id as ThemeId] ?? color.primary;
-  const rank = rankLabel(r.percentile);
-  const reasons = themeReasons(analysis.factors, r.theme.weights);
+  const rank = rankLabel(r.percentile, t);
+  const reasons = themeReasons(analysis.factors, r.theme.weights, t);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <View style={styles.back}>
         {/* 링크로 바로 들어온 경우(웹)엔 돌아갈 화면이 없으니 결과로 교체 */}
         <Button
-          label="← 결과로"
+          label={t.common.backToResult}
           variant="ghost"
           size="md"
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/result'))}
@@ -42,7 +44,7 @@ export default function ThemeDetail() {
           {r.theme.emoji} {r.theme.name}
         </Text>
         <View style={styles.gradeRow}>
-          <Badge grade={r.grade.grade as Grade} label={`${r.grade.grade}등급`} />
+          <Badge grade={r.grade.grade as Grade} label={t.common.grade(r.grade.grade)} />
           {rank ? (
             <Text variant="caption" color="textSecondary">
               {rank}
@@ -60,7 +62,7 @@ export default function ThemeDetail() {
       </Card>
 
       <View style={styles.section}>
-        <Text variant="heading">내 사주 속 근거</Text>
+        <Text variant="heading">{t.theme.reasons}</Text>
         {reasons.length > 0 ? (
           <Card variant="outlined" padding="lg" style={styles.gap}>
             {reasons.map((x) => (
@@ -70,25 +72,25 @@ export default function ThemeDetail() {
                 </Text>
                 <Text style={styles.flex}>{x.text}</Text>
                 <Text variant="caption" color="textSecondary">
-                  {x.direction === 'up' ? '올려줬어요' : '깎았어요'}
+                  {x.direction === 'up' ? t.theme.up : t.theme.down}
                 </Text>
               </View>
             ))}
           </Card>
         ) : (
           <Card variant="muted" padding="lg">
-            <Text color="textSecondary">이 테마에 두드러진 기운은 없어요. 고르게 평범한 편이에요.</Text>
+            <Text color="textSecondary">{t.theme.noReasons}</Text>
           </Card>
         )}
         {!analysis.hourKnown ? (
           <Text variant="caption" color="textMuted">
-            태어난 시간을 몰라서 시주(時柱)는 빼고 계산했어요.
+            {t.theme.noHour}
           </Text>
         ) : null}
       </View>
 
       <View style={styles.section}>
-        <Text variant="heading">다른 등급은?</Text>
+        <Text variant="heading">{t.theme.otherGrades}</Text>
         <Card variant="muted" padding="md" style={styles.gap}>
           {r.theme.grades.map((g) => {
             const mine = g.grade === r.grade.grade;
@@ -100,7 +102,7 @@ export default function ThemeDetail() {
                 </Text>
                 {mine ? (
                   <Text variant="label" color="textAccent">
-                    나
+                    {t.theme.me}
                   </Text>
                 ) : null}
               </View>

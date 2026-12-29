@@ -1,5 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
+import { useI18n } from '@/i18n';
+
 import { FloatView, useReducedMotion } from '../motion';
 import { ASPECT, MascotBody, MascotShadow } from './MascotArt';
 import type { MascotMood } from './types';
@@ -12,18 +14,12 @@ export type MascotProps = {
   animated?: boolean;
 };
 
-const MOOD_LABEL: Record<MascotMood, string> = {
-  default: '먹물 정령',
-  happy: '기뻐하는 먹물 정령',
-  surprised: '놀란 먹물 정령',
-  sleepy: '졸린 먹물 정령',
-};
-
 /**
  * 마스코트 "먹물 정령". 화면은 이 컴포넌트만 쓴다.
  * 그림 구현(MascotArt)은 교체 가능하게 분리해 둠 — 2.5D SVG(PR #2) → Blender 3D 렌더 이미지(현재).
  */
 export function Mascot({ mood = 'default', size = 120, animated = true }: MascotProps) {
+  const { t } = useI18n();
   const reduceMotion = useReducedMotion();
   const active = animated && !reduceMotion;
   const height = size * ASPECT;
@@ -32,7 +28,7 @@ export function Mascot({ mood = 'default', size = 120, animated = true }: Mascot
     <View
       accessible
       accessibilityRole="image"
-      accessibilityLabel={MOOD_LABEL[mood]}
+      accessibilityLabel={t.mascot[mood]}
       style={{ width: size, height }}
     >
       <FloatView layer="shadow" size={size} active={active} style={StyleSheet.absoluteFill}>

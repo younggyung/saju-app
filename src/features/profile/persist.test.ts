@@ -7,7 +7,7 @@ const saved: Saved = {
     nickname: '먹물이',
     birth: { year: 1998, month: 4, day: 29, hour: 7, minute: 30, isLunar: false, isLeapMonth: false, gender: 'male' },
   },
-  settings: { adult: true },
+  settings: { adult: true, locale: 'en' },
 };
 
 describe('persist', () => {
@@ -29,7 +29,7 @@ describe('persist', () => {
 
   it('프로필 모양이 이상하면 프로필만 버리고 설정은 살린다', () => {
     const broken = JSON.stringify({ v: 1, profile: { nickname: '먹물이', birth: { year: '1998' } }, settings: { adult: true } });
-    expect(parseSaved(broken)).toEqual({ profile: null, settings: { adult: true } });
+    expect(parseSaved(broken)).toEqual({ profile: null, settings: { adult: true, locale: null } });
   });
 
   it('성별·닉네임이 잘못되면 프로필 무효', () => {
@@ -40,5 +40,12 @@ describe('persist', () => {
 
   it('adult는 정확히 true일 때만 켜진다', () => {
     expect(parseSaved(JSON.stringify({ v: 1, profile: null, settings: { adult: 'yes' } })).settings.adult).toBe(false);
+  });
+
+  it('언어: 모르는 값이나 언어 기능 이전 저장값은 null (기기 언어를 따름)', () => {
+    const locale = (settings: object) => parseSaved(JSON.stringify({ v: 1, profile: null, settings })).settings.locale;
+    expect(locale({ adult: false })).toBeNull();
+    expect(locale({ adult: false, locale: 'fr' })).toBeNull();
+    expect(locale({ adult: false, locale: 'en' })).toBe('en');
   });
 });

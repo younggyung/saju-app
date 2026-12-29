@@ -2,46 +2,48 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, Card, Text, color, space } from '@/design';
+import { useI18n } from '@/i18n';
 
 /**
  * 19금 보너스 카드(변태력)의 뒷면. 결과 화면 보너스 카드 자리에 덮인 채로 놓이고,
  * 성인 확인을 거쳐야 뒤집힌다. 웹에선 Alert가 동작하지 않아 확인도 카드 안에서 한다.
  */
 export function HiddenCard({ onReveal }: { onReveal: () => void }) {
+  const { t } = useI18n();
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <Card padding="lg" style={styles.card} accessibilityLabel="히든 카드. 19세 이상만 열어볼 수 있어요">
+    <Card padding="lg" style={styles.card} accessibilityLabel={t.hidden.label}>
       <View style={styles.head}>
         <Text variant="heading" color="textInverse">
-          🔒 히든 카드
+          {t.hidden.title}
         </Text>
         <View style={styles.tag}>
           <Text variant="caption" color="textInverse">
-            19금
+            {t.hidden.tag}
           </Text>
         </View>
       </View>
       {confirming ? (
         <>
           <Text variant="bodyStrong" color="textInverse">
-            뒤에 아무도 없나요? 🫣
+            {t.hidden.confirm}
           </Text>
           <View style={styles.row}>
             <View style={styles.flex}>
-              <Button label="아니요" variant="secondary" size="md" fullWidth onPress={() => setConfirming(false)} />
+              <Button label={t.hidden.no} variant="secondary" size="md" fullWidth onPress={() => setConfirming(false)} />
             </View>
             <View style={styles.flex}>
-              <Button label="네, 열어볼래요" variant="secondary" size="md" fullWidth onPress={onReveal} />
+              <Button label={t.hidden.yes} variant="secondary" size="md" fullWidth onPress={onReveal} />
             </View>
           </View>
         </>
       ) : (
         <>
           <Text color="textInverse" style={styles.dim}>
-            아무에게나 보여주지 않는 능력치가 하나 더 있어요.
+            {t.hidden.teaser}
           </Text>
-          <Button label="뒤집어 보기" variant="secondary" size="md" fullWidth onPress={() => setConfirming(true)} />
+          <Button label={t.hidden.open} variant="secondary" size="md" fullWidth onPress={() => setConfirming(true)} />
         </>
       )}
     </Card>

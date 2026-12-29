@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { Text, space } from '@/design';
+import { useI18n } from '@/i18n';
 
 import { pickBannerUnit } from './unit';
 
@@ -28,6 +29,7 @@ const realId = Platform.select({
 
 /** 화면 흐름 사이에 넣는 배너. 못 불러오면(노필·오프라인) 자리를 차지하지 않고 사라진다 */
 export function AdBanner() {
+  const { t } = useI18n();
   const [failed, setFailed] = useState(false);
   if (!Ads || failed) return null;
   void ensureInitialized(Ads);
@@ -36,7 +38,7 @@ export function AdBanner() {
   return (
     <View style={styles.wrap}>
       <Text variant="caption" color="textMuted">
-        광고
+        {t.ad.tag}
       </Text>
       <Ads.BannerAd
         unitId={unitId}

@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Badge, Mascot, Text, color, radius, shadow, space } from '@/design';
 import type { ThemeResult } from '@/engine';
+import { useI18n } from '@/i18n';
 import { HexagonChart } from '@/features/result/HexagonChart';
 
 type Props = {
@@ -24,12 +25,13 @@ export const SHARE_CARD_PADDING = space.lg;
  * 캡처 이미지에만 의미가 있는 앱 이름 푸터를 포함한다.
  */
 export function ShareCard({ ref, nickname, title, top, main, hourKnown, chartSize }: Props) {
+  const { t } = useI18n();
   return (
     // collapsable={false}: Android가 레이아웃 전용 View를 없애면 캡처 대상이 사라진다
     <View ref={ref} collapsable={false} style={styles.card}>
       <View style={styles.hero}>
         <Mascot mood="happy" size={88} animated={false} />
-        <Text color="textSecondary">{nickname}님은</Text>
+        <Text color="textSecondary">{t.shareCard.owner(nickname)}</Text>
         <Text variant="title" align="center">
           {title}
         </Text>
@@ -42,10 +44,10 @@ export function ShareCard({ ref, nickname, title, top, main, hourKnown, chartSiz
 
       <HexagonChart results={main} size={chartSize} />
 
-      {!hourKnown ? <Badge label="⏰ 시간 입력 시 더 정확해요" tone="accent" /> : null}
+      {!hourKnown ? <Badge label={t.shareCard.timeUnknown} tone="accent" /> : null}
 
       <Text variant="label" color="textMuted">
-        🖌️ 사주 육각형 · 먹물 정령
+        {t.shareCard.footer}
       </Text>
     </View>
   );

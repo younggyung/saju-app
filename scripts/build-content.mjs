@@ -21,21 +21,26 @@ const fail = (msg) => { console.error(`❌ ${msg}`); process.exit(1); };
 const err = (sheet, row, msg) => errors.push(`[${sheet}${row === "-" ? "" : ` ${row}행`}] ${msg}`);
 const bool = z.preprocess((v) => (typeof v === "string" ? v.toUpperCase() === "TRUE" : v), z.boolean());
 
+// 영어 문구(_en 열)는 비어 있어도 된다. 앱이 한국어로 대신 보여준다
+const en = z.string().min(1).nullable().default(null);
+
 const Theme = z.object({
   theme_id: z.string().regex(/^[a-z_]+$/, "영문 소문자/_ 만 가능"),
-  name: z.string().min(1), emoji: z.string().min(1),
+  name: z.string().min(1), name_en: en, emoji: z.string().min(1),
   group: z.enum(["main", "bonus"]), adult: bool, order: z.number(), enabled: bool,
 });
 const Grade = z.object({
   theme_id: z.string(), grade: z.enum(["S", "A", "B", "C", "D"]),
   min_score: z.number().int().min(0).max(100), max_score: z.number().int().min(0).max(100),
   title: z.string().min(1), oneliner: z.string().min(1), description: z.string().min(1),
+  title_en: en, oneliner_en: en, description_en: en,
 });
 const Factor = z.object({ factor_key: z.string().min(1), description: z.string().nullable() });
 const TEN_GODS = ["비견", "겁재", "식신", "상관", "편재", "정재", "편관", "정관", "편인", "정인"];
 const Daily = z.object({
   ten_god: z.enum(TEN_GODS), keyword: z.string().min(1), luck_score: z.number().int().min(0).max(100),
   total: z.string().min(1), money: z.string().min(1), love: z.string().min(1), work: z.string().min(1),
+  keyword_en: en, total_en: en, money_en: en, love_en: en, work_en: en,
 });
 const Weight = z.object({ theme_id: z.string(), factor_key: z.string(), weight: z.number(), memo: z.string().nullable() });
 
@@ -84,6 +89,12 @@ TEN_GODS.forEach((g) => { if (!dailyGods.has(g)) err("daily", "-", `십신 "${g}
 if (daily.length !== TEN_GODS.length) err("daily", "-", `십신 10개가 한 번씩만 있어야 해요 (현재 ${daily.length}행)`);
 
 if (errors.length) { console.error(`❌ 검증 실패 ${errors.length}건\n` + errors.join("\n")); process.exit(1); }
+
+// 빠진 영어 문구는 실패가 아니라 경고
+const missing = [["themes", themes, "theme_id"], ["grades", grades, "theme_id"], ["daily", daily, "ten_god"]].flatMap(([sheet, list, id]) =>
+  list.flatMap((r) => Object.keys(r).filter((k) => k.endsWith("_en") && !r[k]).map((k) => `[${sheet}] ${r[id]}${r.grade ? ` ${r.grade}` : ""}: ${k}`)),
+);
+if (missing.length) console.warn(`⚠️ 영어 문구가 비어 있어 한국어로 나와요 (${missing.length}개)\n` + missing.join("\n"));
 
 // --- 출력 ---
 const content = {

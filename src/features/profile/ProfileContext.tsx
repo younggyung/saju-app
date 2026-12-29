@@ -1,8 +1,10 @@
+import { getLocales } from 'expo-localization';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { Profile } from '@/features/onboarding/form';
+import { DEFAULT_LOCALE, I18nProvider, localeFromTag, messages, type Locale } from '@/i18n';
 
-import { revealRoot } from './firstPaint';
+import { revealRoot, setDocumentLocale } from './firstPaint';
 import { DEFAULT_SAVED, type Saved, type Settings } from './persist';
 import { clearSaved, loadSaved, writeSaved } from './storage';
 
@@ -16,6 +18,7 @@ type ProfileState = {
   hydrated: boolean;
   setProfile: (profile: Profile) => void;
   setAdult: (adult: boolean) => void;
+  setLocale: (locale: Locale) => void;
   /** 내 정보 지우기: 프로필과 설정 모두 초기화 */
   reset: () => void;
 };
@@ -26,12 +29,16 @@ const ProfileContext = createContext<ProfileState | null>(null);
 export function ProfileProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState<Saved>(DEFAULT_SAVED);
   const [hydrated, setHydrated] = useState(false);
+  // 정적 HTML이 한국어라, 하이드레이션이 어긋나지 않게 기기 언어도 저장소를 읽은 뒤에 적용한다
+  const [deviceLocale, setDeviceLocale] = useState<Locale>(DEFAULT_LOCALE);
+  const locale = saved.settings.locale ?? deviceLocale;
 
   useEffect(() => {
     let alive = true;
     loadSaved().then((s) => {
       if (!alive) return;
       setSaved(s);
+      setDeviceLocale(localeFromTag(getLocales()[0]?.languageTag));
       setHydrated(true);
     });
     return () => {
@@ -39,10 +46,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // 읽은 결과로 화면이 정해진 뒤에 연다 (웹 재방문자의 온보딩 깜빡임 방지)
+  // 읽은 결과로 화면이 정해진 뒤에 연다 (웹에서 재방문자의 온보딩, 영어 사용자의 한국어 화면이 비치지 않게)
   useEffect(() => {
-    if (hydrated) revealRoot();
-  }, [hydrated]);
+    if (!hydrated) return;
+    setDocumentLocale(locale, messages[locale].meta.title);
+    revealRoot();
+  }, [hydrated, locale]);
 
   const value = useMemo<ProfileState>(() => {
     // 상태를 바꾸는 쪽에서 바로 저장한다 (불러오기 전 기본값으로 덮어쓰는 일이 없도록 effect로 저장하지 않음)
@@ -55,6 +64,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       hydrated,
       setProfile: (profile) => update({ ...saved, profile }),
       setAdult: (adult) => update({ ...saved, settings: { ...saved.settings, adult } }),
+      setLocale: (locale) => update({ ...saved, settings: { ...saved.settings, locale } }),
       reset: () => {
         setSaved(DEFAULT_SAVED);
         void clearSaved();
@@ -62,7 +72,11 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     };
   }, [saved, hydrated]);
 
-  return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
+  return (
+    <ProfileContext.Provider value={value}>
+      <I18nProvider locale={locale}>{children}</I18nProvider>
+    </ProfileContext.Provider>
+  );
 }
 
 export function useProfile(): ProfileState {

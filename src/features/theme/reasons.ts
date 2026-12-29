@@ -3,32 +3,33 @@
  * 엔진이 점수를 매긴 방식(가중합)을 그대로 거꾸로 풀어 보여주므로, 화면 설명과 실제 계산이 어긋나지 않는다.
  */
 import type { FactorKey, Factors } from '@/engine';
+import type { Messages } from '@/i18n';
 
 type Kind = 'count' | 'flag' | 'strength';
 
-/** 입문자용 요소 이름. 엑셀 factors 시트의 description은 개발 메모라 화면에 쓰지 않는다 */
-const FACTOR_INFO: Record<FactorKey, { label: string; kind: Kind }> = {
-  day_master_strength: { label: '일간', kind: 'strength' },
-  bigyeop: { label: '비견·겁재', kind: 'count' },
-  siksin: { label: '식신', kind: 'count' },
-  sanggwan: { label: '상관', kind: 'count' },
-  pyeonjae: { label: '편재', kind: 'count' },
-  jeongjae: { label: '정재', kind: 'count' },
-  pyeongwan: { label: '편관', kind: 'count' },
-  jeonggwan: { label: '정관', kind: 'count' },
-  pyeonin: { label: '편인', kind: 'count' },
-  jeongin: { label: '정인', kind: 'count' },
-  chung: { label: '지지 충', kind: 'count' },
-  hap: { label: '지지 합', kind: 'count' },
-  cheoneul: { label: '천을귀인', kind: 'flag' },
-  dohwa: { label: '도화살', kind: 'flag' },
-  hongyeom: { label: '홍염살', kind: 'flag' },
-  yeokma_sal: { label: '역마살', kind: 'flag' },
-  jisal: { label: '지살', kind: 'flag' },
-  spouse_star: { label: '배우자성', kind: 'count' },
-  siksang_saengjae: { label: '식상생재 구조', kind: 'flag' },
-  gwanin_saengsaeng: { label: '관인상생 구조', kind: 'flag' },
-  water_excess: { label: '물(水) 기운 과다', kind: 'flag' },
+/** 요소 값을 읽는 방식: 개수 / 있음·없음 / 강약. 이름은 언어 파일(t.factors)에 있다 */
+const FACTOR_KIND: Record<FactorKey, Kind> = {
+  day_master_strength: 'strength',
+  bigyeop: 'count',
+  siksin: 'count',
+  sanggwan: 'count',
+  pyeonjae: 'count',
+  jeongjae: 'count',
+  pyeongwan: 'count',
+  jeonggwan: 'count',
+  pyeonin: 'count',
+  jeongin: 'count',
+  chung: 'count',
+  hap: 'count',
+  cheoneul: 'flag',
+  dohwa: 'flag',
+  hongyeom: 'flag',
+  yeokma_sal: 'flag',
+  jisal: 'flag',
+  spouse_star: 'count',
+  siksang_saengjae: 'flag',
+  gwanin_saengsaeng: 'flag',
+  water_excess: 'flag',
 };
 
 export type Reason = {
@@ -41,23 +42,23 @@ export type Reason = {
   impact: number;
 };
 
-export function describeFactor(key: FactorKey, value: number): string {
-  const { label, kind } = FACTOR_INFO[key];
-  if (kind === 'count') return `${label} ${value}개`;
-  if (kind === 'flag') return label;
-  return value > 0 ? '일간이 강한 편 (신강)' : '일간이 약한 편 (신약)';
+export function describeFactor(key: FactorKey, value: number, t: Messages): string {
+  const kind = FACTOR_KIND[key];
+  if (kind === 'count') return t.factor.count(t.factors[key], value);
+  if (kind === 'flag') return t.factors[key];
+  return value > 0 ? t.factor.strong : t.factor.weak;
 }
 
-export function themeReasons(factors: Factors, weights: Record<string, number>, limit = 4): Reason[] {
+export function themeReasons(factors: Factors, weights: Record<string, number>, t: Messages, limit = 4): Reason[] {
   return Object.entries(weights)
-    .filter((entry): entry is [FactorKey, number] => entry[0] in FACTOR_INFO)
+    .filter((entry): entry is [FactorKey, number] => entry[0] in FACTOR_KIND)
     .map(([key, weight]) => ({ key, value: factors[key] ?? 0, impact: (factors[key] ?? 0) * weight }))
     .filter((r) => r.impact !== 0)
     .sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact) || a.key.localeCompare(b.key))
     .slice(0, limit)
     .map(({ key, value, impact }) => ({
       key,
-      text: describeFactor(key, value),
+      text: describeFactor(key, value, t),
       direction: impact > 0 ? ('up' as const) : ('down' as const),
       impact,
     }));

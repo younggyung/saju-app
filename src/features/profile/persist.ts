@@ -3,10 +3,13 @@
  * 저장된 값이 깨졌거나 예전/모르는 형식이면 앱이 죽지 않고 기본값으로 시작한다.
  */
 import type { Profile } from '@/features/onboarding/form';
+import { isLocale, type Locale } from '@/i18n/locale';
 
 export type Settings = {
   /** 19금 모드: 변태력 카드 노출 */
   adult: boolean;
+  /** 직접 고른 언어. null이면 기기 언어를 따른다 */
+  locale: Locale | null;
 };
 
 export type Saved = { profile: Profile | null; settings: Settings };
@@ -14,7 +17,7 @@ export type Saved = { profile: Profile | null; settings: Settings };
 export const STORAGE_KEY = 'saju-app:v1';
 const VERSION = 1;
 
-export const DEFAULT_SAVED: Saved = { profile: null, settings: { adult: false } };
+export const DEFAULT_SAVED: Saved = { profile: null, settings: { adult: false, locale: null } };
 
 export function serialize(saved: Saved): string {
   return JSON.stringify({ v: VERSION, ...saved });
@@ -33,7 +36,7 @@ export function parseSaved(raw: string | null): Saved {
   const settings = isRecord(data.settings) ? data.settings : {};
   return {
     profile: isProfile(data.profile) ? data.profile : null,
-    settings: { adult: settings.adult === true },
+    settings: { adult: settings.adult === true, locale: isLocale(settings.locale) ? settings.locale : null },
   };
 }
 

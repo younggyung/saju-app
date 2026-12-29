@@ -1,14 +1,15 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
-import { RETURNING_CLASS, returningScript } from '@/features/profile/firstPaint';
+import { messages } from '@/i18n';
+import { COVER_CLASS, coverScript } from '@/features/profile/firstPaint';
 
-const TITLE = '사주 육각형 — 내 사주를 6가지 점수로';
+const TITLE = messages.ko.meta.title;
 const DESCRIPTION =
   '생년월일을 입력하면 멘탈력·인복·돈복·연애력·일잘러력·인싸력을 육각형 그래프로 보여드려요. 전체 생일 53만 건 기준 상위 몇 %인지 확인해 보세요.';
 
 const css = `
-.${RETURNING_CLASS} #root{visibility:hidden}
+.${COVER_CLASS} #root{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*:not([role=progressbar] *){animation:none!important}}
 `;
 
@@ -31,7 +32,7 @@ export default function Html({ children }: PropsWithChildren) {
         <ScrollViewStyleReset />
         {headNodes}
         <style dangerouslySetInnerHTML={{ __html: css }} />
-        <script dangerouslySetInnerHTML={{ __html: returningScript }} />
+        <script dangerouslySetInnerHTML={{ __html: coverScript }} />
       </head>
       <body {...bodyAttributes}>
         {children}

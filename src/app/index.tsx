@@ -14,23 +14,12 @@ import {
   isComplete,
   nextDigits,
   validate,
-  type CalendarType,
   type FormErrors,
   type OnboardingForm,
 } from '@/features/onboarding/form';
+import { useI18n, type Messages } from '@/i18n';
 import { useProfile } from '@/features/profile/ProfileContext';
 import { PRERENDER_ONBOARDING } from '@/features/profile/firstPaint';
-import type { Gender } from '@/engine';
-
-const CALENDAR_OPTIONS = [
-  { value: 'solar', label: '양력' },
-  { value: 'lunar', label: '음력' },
-] as const satisfies readonly { value: CalendarType; label: string }[];
-
-const GENDER_OPTIONS = [
-  { value: 'female', label: '여성' },
-  { value: 'male', label: '남성' },
-] as const satisfies readonly { value: Gender; label: string }[];
 
 type Mode = 'toResult' | 'edit' | 'new';
 
@@ -57,12 +46,13 @@ export default function Index() {
 /** 온보딩: 닉네임 · 생년월일(양/음력) · 태어난 시간(모름 가능) · 성별 */
 function Onboarding({ initial, editing }: { initial: OnboardingForm; editing: boolean }) {
   const router = useRouter();
-  const { setProfile } = useProfile();
+  const { setProfile, setLocale } = useProfile();
+  const { t, locale } = useI18n();
   const [form, setForm] = useState<OnboardingForm>(initial);
   // 처음엔 조용히 두고, 한 번 제출을 시도한 뒤부터 입력할 때마다 다시 검사한다
   const [submitted, setSubmitted] = useState(false);
 
-  const result = submitted ? validate(form) : null;
+  const result = submitted ? validate(form, t) : null;
   const errors: FormErrors = result && !result.ok ? result.errors : {};
   const hasErrors = Object.keys(errors).length > 0;
   const complete = isComplete(form);
@@ -72,7 +62,7 @@ function Onboarding({ initial, editing }: { initial: OnboardingForm; editing: bo
 
   const onSubmit = () => {
     setSubmitted(true);
-    const r = validate(form);
+    const r = validate(form, t);
     if (!r.ok) return;
     setProfile(r.profile);
     router.push('/loading');
@@ -83,17 +73,26 @@ function Onboarding({ initial, editing }: { initial: OnboardingForm; editing: bo
   return (
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView style={styles.flex} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        {/* 버튼에는 바꿀 언어의 이름을 그 언어로 적는다 */}
+        <View style={styles.language}>
+          <Button
+            label={locale === 'ko' ? 'English' : '한국어'}
+            variant="ghost"
+            size="md"
+            onPress={() => setLocale(locale === 'ko' ? 'en' : 'ko')}
+          />
+        </View>
         <View style={styles.hero}>
           <Mascot mood={mood} size={120} />
           <Card variant="muted" padding="md" style={styles.bubble}>
-            <Text align="center">{editing && mood === 'default' ? '고칠 곳이 있으면 바꿔줘. 다시 적어볼게' : greeting(mood, form.nickname.trim())}</Text>
+            <Text align="center">{greeting(mood, form.nickname.trim(), editing, t)}</Text>
           </Card>
         </View>
 
         <View style={styles.fields}>
           <TextField
-            label="닉네임"
-            placeholder="먹물이"
+            label={t.onboarding.nickname}
+            placeholder={t.onboarding.nicknamePlaceholder}
             value={form.nickname}
             onChangeText={(t) => update('nickname', t)}
             maxLength={NICKNAME_MAX}
@@ -103,15 +102,18 @@ function Onboarding({ initial, editing }: { initial: OnboardingForm; editing: bo
           />
 
           <SegmentedControl
-            label="달력"
-            options={CALENDAR_OPTIONS}
+            label={t.onboarding.calendar}
+            options={[
+              { value: 'solar', label: t.onboarding.solar },
+              { value: 'lunar', label: t.onboarding.lunar },
+            ]}
             value={form.calendar}
             onChange={(v) => update('calendar', v)}
           />
 
           <View style={styles.group}>
             <TextField
-              label="생년월일"
+              label={t.onboarding.birthDate}
               placeholder="1998.04.29"
               value={formatDate(form.birthDate)}
               onChangeText={(t) => update('birthDate', nextDigits(form.birthDate, formatDate(form.birthDate), t, DATE_DIGITS))}
@@ -121,56 +123,60 @@ function Onboarding({ initial, editing }: { initial: OnboardingForm; editing: bo
               error={errors.birthDate}
             />
             {form.calendar === 'lunar' ? (
-              <Checkbox label="윤달이에요" checked={form.isLeapMonth} onChange={(v) => update('isLeapMonth', v)} />
+              <Checkbox label={t.onboarding.leapMonth} checked={form.isLeapMonth} onChange={(v) => update('isLeapMonth', v)} />
             ) : null}
           </View>
 
           <View style={styles.group}>
             <TextField
-              label="태어난 시간"
-              placeholder={form.timeUnknown ? '몰라도 괜찮아요' : '14:30'}
+              label={t.onboarding.birthTime}
+              placeholder={form.timeUnknown ? t.onboarding.birthTimeUnknownPlaceholder : '14:30'}
               value={form.timeUnknown ? '' : formatTime(form.birthTime)}
               onChangeText={(t) => update('birthTime', nextDigits(form.birthTime, formatTime(form.birthTime), t, TIME_DIGITS))}
               editable={!form.timeUnknown}
               keyboardType="number-pad"
               inputMode="numeric"
               error={form.timeUnknown ? undefined : errors.birthTime}
-              helper={form.timeUnknown ? '시간 없이 볼게요. 나중에 입력하면 더 정확해져요' : '24시간제로 입력해 주세요'}
+              helper={form.timeUnknown ? t.onboarding.birthTimeUnknownHelper : t.onboarding.birthTimeHelper}
             />
-            <Checkbox label="시간을 몰라요" checked={form.timeUnknown} onChange={(v) => update('timeUnknown', v)} />
+            <Checkbox label={t.onboarding.timeUnknown} checked={form.timeUnknown} onChange={(v) => update('timeUnknown', v)} />
           </View>
 
           <SegmentedControl
-            label="성별"
-            options={GENDER_OPTIONS}
+            label={t.onboarding.gender}
+            options={[
+              { value: 'female', label: t.onboarding.female },
+              { value: 'male', label: t.onboarding.male },
+            ]}
             value={form.gender}
             onChange={(v) => update('gender', v)}
             error={errors.gender}
           />
         </View>
 
-        <Button label={editing ? '이대로 다시 보기' : '내 사주 보기'} onPress={onSubmit} disabled={!complete} fullWidth />
+        <Button label={editing ? t.onboarding.submitEdit : t.onboarding.submit} onPress={onSubmit} disabled={!complete} fullWidth />
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
-function greeting(mood: MascotMood, nickname: string): string {
-  if (mood === 'surprised') return '어라, 다시 한 번 확인해 줄래?';
-  if (mood === 'happy') return `${nickname}! 준비 다 됐어. 먹을 갈아볼게`;
-  return '안녕! 나는 먹물 정령이야.\n네 사주를 먹으로 적어줄게';
+function greeting(mood: MascotMood, nickname: string, editing: boolean, t: Messages): string {
+  if (mood === 'surprised') return t.onboarding.greetingError;
+  if (mood === 'happy') return t.onboarding.greetingReady(nickname);
+  return editing ? t.onboarding.greetingEdit : t.onboarding.greetingDefault;
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: color.bg },
   content: {
     padding: space.xl,
-    paddingTop: space.xxxl,
+    paddingTop: space.lg,
     gap: space.xxl,
     width: '100%',
     maxWidth: 480,
     alignSelf: 'center',
   },
+  language: { alignSelf: 'flex-end', marginRight: -space.md, marginBottom: -space.xl },
   hero: { alignItems: 'center', gap: space.md },
   bubble: { alignSelf: 'stretch' },
   fields: { gap: space.xl },

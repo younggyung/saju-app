@@ -27,7 +27,8 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 - `content/saju-content.xlsx` — 콘텐츠 원본. **사용자가 직접 수정**한다. 시트: themes, grades, daily, weights, factors
 - `scripts/build-content.mjs` — xlsx → `src/content/content.json` + 검증 (`npm run content`)
 - `scripts/calibrate.ts` — 53만 건 시뮬레이션 → `src/content/calibration.json` (`npm run calibrate`, 가중치 수정 시 필수)
-- `src/content/index.ts` — 앱은 콘텐츠를 여기서만 import
+- `src/content/index.ts` — 앱은 콘텐츠를 여기서만 import. 화면에서는 `contentByLocale[locale]`
+- `src/i18n/` — 화면 문구(`ko.ts` 원본, `en.ts`). 화면에 문구를 직접 쓰지 않고 `useI18n()`의 `t`로 읽는다. 운세 콘텐츠의 영어는 엑셀 `_en` 열 (docs/decisions/0012)
 - `src/engine/` — UI와 분리된 순수 TS. `analyze(birth, content, calibration, { adult })`, `todayFortune(chart, content.daily)`
   - pillars.ts(manseryeok 어댑터) → factors.ts(요소 21종) → score.ts(가중치·백분위·칭호) / daily.ts
 - 콘텐츠 반영: 엑셀 수정 → `npm run content:all` → 웹 재배포 (네이티브는 `eas update`)

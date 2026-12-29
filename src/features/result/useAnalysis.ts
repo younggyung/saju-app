@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 
-import { calibration, content } from '@/content';
+import { calibration, contentByLocale } from '@/content';
 import { analyze } from '@/engine';
+import { useI18n, type Locale } from '@/i18n';
 import { useProfile } from '@/features/profile/ProfileContext';
 
 export type Analysis = ReturnType<typeof analyzeProfile>;
@@ -14,15 +15,16 @@ type State = { status: 'loading' } | { status: 'empty' } | { status: 'ready'; an
  */
 export function useAnalysis(): State {
   const { profile, settings, hydrated } = useProfile();
+  const { locale } = useI18n();
   return useMemo(() => {
     if (!hydrated) return { status: 'loading' };
     if (!profile) return { status: 'empty' };
-    return { status: 'ready', analysis: analyzeProfile(profile, settings.adult) };
-  }, [profile, settings.adult, hydrated]);
+    return { status: 'ready', analysis: analyzeProfile(profile, settings.adult, locale) };
+  }, [profile, settings.adult, hydrated, locale]);
 }
 
-function analyzeProfile(profile: NonNullable<ReturnType<typeof useProfile>['profile']>, adult: boolean) {
-  const result = analyze(profile.birth, content, calibration, { adult });
+function analyzeProfile(profile: NonNullable<ReturnType<typeof useProfile>['profile']>, adult: boolean, locale: Locale) {
+  const result = analyze(profile.birth, contentByLocale[locale], calibration, { adult });
   const main = [...result.main].sort((a, b) => a.theme.order - b.theme.order);
   return { profile, ...result, main };
 }
