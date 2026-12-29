@@ -21,6 +21,32 @@ describe("원국", () => {
   });
 });
 
+describe("출생 시각 기준 (30분 보정 · 서머타임 · 자시)", () => {
+  const at = (year: number, month: number, day: number, hour: number, minute: number) => {
+    const { day: d, hour: h } = toChart({ year, month, day, hour, minute, gender: "female" }).pillars;
+    return `${d.heavenlyStem}${d.earthlyBranch} ${h?.heavenlyStem}${h?.earthlyBranch}`;
+  };
+
+  it("07:10은 06:40으로 보아 묘시 (시중 만세력과 대조함)", () => {
+    expect(at(1998, 4, 29, 7, 10)).toBe("병오 신묘");
+    expect(at(1998, 4, 29, 7, 30)).toBe("병오 임진");
+  });
+
+  it("23:30부터 다음 날 자시, 자정을 넘겨도 같은 날·같은 시주", () => {
+    expect(at(1998, 4, 29, 23, 29)).toBe("병오 기해");
+    expect(at(1998, 4, 29, 23, 30)).toBe("정미 경자");
+    expect(at(1998, 4, 30, 0, 10)).toBe("정미 경자");
+    expect(at(1998, 4, 30, 1, 29)).toBe("정미 경자");
+    expect(at(1998, 4, 30, 1, 30)).toBe("정미 신축");
+  });
+
+  it("서머타임(1988년 여름)은 1시간 더 뺀다", () => {
+    // 10:10 → 1988년은 08:40(진시), 서머타임이 없던 1998년은 09:40(사시)
+    expect(at(1988, 7, 1, 10, 10).slice(-1)).toBe("진");
+    expect(at(1998, 7, 1, 10, 10).slice(-1)).toBe("사");
+  });
+});
+
 describe("요소 추출 — 계유일주 (임신·경술·계유·을묘)", () => {
   // 일간 계(수-). 임=겁재, 경=정인, 을=식신 / 신=정인, 술=정관, 유=편인, 묘=식신
   const f = extractFactors(toChart(base));

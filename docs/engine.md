@@ -27,5 +27,5 @@
 ## 메모
 
 - 시간 모름: `hour: null` → 시주 제외 계산, 결과의 `hourKnown: false`로 배지 표시
-- 진태양시·자시 관법은 `pillars.ts` 한 곳에서 정책 적용 (현재 미적용, 라이브러리 기본값)
+- 출생 시각 기준은 `pillars.ts`의 `BIRTH_TIME_POLICY` 한 곳: 30분 보정 + 과거 서머타임, 23:30부터 다음 날 ([0011](decisions/0011-birth-time-policy.md)). 바꾸면 `npm run calibrate`
 - npm의 `xlsx`(0.18)는 구버전 — SheetJS 공식 CDN 버전으로 교체 권장

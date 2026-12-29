@@ -9,7 +9,7 @@ import type { BirthInput } from "../src/engine/types";
 const content = JSON.parse(fs.readFileSync("src/content/content.json", "utf8")) as { themes: ThemeContent[] };
 const OUT = "src/content/calibration.json";
 const FROM = 1950, TO = 2010;
-const HOURS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]; // 12시진 대표 시각
+const HOURS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]; // 12시진 대표 시각 (30분 보정 뒤 각 시진의 한가운데)
 const DAY_STEP = Number(process.env.DAY_STEP ?? 1); // 빠른 테스트용: DAY_STEP=7
 
 const scores: Record<string, number[]> = Object.fromEntries(content.themes.map((t) => [t.theme_id, []]));

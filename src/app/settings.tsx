@@ -70,6 +70,15 @@ export default function Settings() {
         </Section>
       ) : null}
 
+      <Section title="계산 기준">
+        <Card variant="outlined" padding="lg" style={styles.gap}>
+          <Text color="textSecondary">
+            한국 시계는 실제 해의 위치보다 30분쯤 빨라서, 태어난 시간에서 30분을 빼고 봐요. 옛 서머타임도 함께 바로잡아요.
+          </Text>
+          <Text color="textSecondary">밤 11시 30분부터는 다음 날로 봐요. 만세력마다 기준이 달라 결과가 다를 수 있어요.</Text>
+        </Card>
+      </Section>
+
       <View style={styles.footer}>
         <Mascot mood="sleepy" size={56} animated={false} />
         <Text variant="caption" color="textMuted" align="center">

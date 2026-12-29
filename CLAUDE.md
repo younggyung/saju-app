@@ -14,6 +14,7 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 - 점수: 테마별 원점수 → **전체 생일 시뮬레이션 기준 백분위** → 등급(S~D). 칭호는 **내 6축 중 상위 2개**의 칭호 조합
 - 그래프 최소 표시값 20 (축이 찌그러지지 않게)
 - 태어난 시간 모름: 시주 제외 계산 + "시간 입력 시 더 정확해요" 배지
+- 출생 시각: 30분 보정(경도 127.5°) + 과거 서머타임, 23:30부터 다음 날. `pillars.ts` 한 곳에서 적용 (docs/decisions/0011)
 - 오늘의 운세: MVP 포함. 오늘 일진 천간이 내 일간에게 어떤 십신인지로 선택
 - 수익: 광고(AdMob 테스트 광고로 연동까지). 결제는 2차에 RevenueCat 샌드박스로 구현까지
 - 출시: 보류. 웹 데모 + 시연 영상
@@ -45,5 +46,4 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 3. 4~5주차: i18n(ko/en — 엑셀에 `_en` 열 추가), RevenueCat 샌드박스 결제
 
 ## 미결정
-- 진태양시 보정, 자시(야자시/조자시) 기준 → `pillars.ts` 한 곳에서 적용 (현재 라이브러리 기본값)
 - npm `xlsx`(0.18)는 구버전 → SheetJS 공식 CDN 버전으로 교체 권장
