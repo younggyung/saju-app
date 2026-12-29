@@ -5,6 +5,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { Text, space } from '@/design';
 import { useI18n } from '@/i18n';
 
+import { RemoveAdsLink } from './RemoveAdsLink';
 import { pickBannerUnit } from './unit';
 
 type AdsModule = typeof import('react-native-google-mobile-ads');
@@ -45,6 +46,7 @@ export function AdBanner() {
         size={Ads.BannerAdSize.INLINE_ADAPTIVE_BANNER}
         onAdFailedToLoad={() => setFailed(true)}
       />
+      <RemoveAdsLink />
     </View>
   );
 }

@@ -16,7 +16,7 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 - 태어난 시간 모름: 시주 제외 계산 + "시간 입력 시 더 정확해요" 배지
 - 출생 시각: 30분 보정(경도 127.5°) + 과거 서머타임, 23:30부터 다음 날. `pillars.ts` 한 곳에서 적용 (docs/decisions/0011)
 - 오늘의 운세: MVP 포함. 오늘 일진 천간이 내 일간에게 어떤 십신인지로 선택
-- 수익: 광고(AdMob 테스트 광고로 연동까지). 결제는 2차에 RevenueCat 샌드박스로 구현까지
+- 수익: 광고(AdMob 테스트 광고로 연동까지). 결제는 광고 제거 한 번 구매, RevenueCat 샌드박스로 구현까지. 웹은 결제 없는 데모 (docs/decisions/0013)
 - 출시: 보류. 웹 데모 + 시연 영상
 
 ## 화면 (5개)

@@ -188,7 +188,28 @@ export const ko = {
     version: (app: string, content: string) => `사주 육각형 v${app} · 콘텐츠 ${content}`,
     disclaimer: '재미로 보는 사주예요. 중요한 결정은 스스로!',
   },
-  ad: { tag: '광고', label: '광고 자리. 웹 데모에서는 광고가 표시되지 않아요', text: 'AD · 앱에서는 이 자리에 배너 광고가 나와요' },
+  purchase: {
+    title: '광고 제거',
+    name: '광고 없이 보기',
+    description: '한 번만 사면 모든 광고가 사라져요. 정기 결제가 아니에요.',
+    buy: (price: string) => `${price}에 광고 없애기`,
+    buyDemo: '데모로 구매해 보기',
+    restore: '구매 복원',
+    owned: '✅ 광고 없이 보고 있어요',
+    ownedNote: '고마워요! 이제 광고가 나오지 않아요.',
+    undoDemo: '데모 구매 취소',
+    unavailable: '지금은 구매할 수 없어요. 잠시 뒤에 다시 확인해 주세요.',
+    storeNote: '결제는 앱 스토어와 RevenueCat이 처리해요. 사주 정보는 보내지 않아요.',
+    demoNote: '웹 데모라서 실제로 결제되지 않아요. 앱에서는 스토어 결제 창이 열려요.',
+    notice: {
+      pending: '결제 승인을 기다리고 있어요. 승인되면 광고가 자동으로 사라져요',
+      alreadyOwned: '이미 구매한 상품이에요. "구매 복원"을 눌러 주세요',
+      notActivated: '결제는 됐는데 아직 반영되지 않았어요. 다시 결제하지 말고 "구매 복원"을 눌러 주세요',
+      nothing: '복원할 구매 내역이 없어요',
+      failed: '처리하지 못했어요. 잠시 뒤에 다시 시도해 주세요',
+    },
+  },
+  ad: { remove: '광고 없애기', tag: '광고', label: '광고 자리. 웹 데모에서는 광고가 표시되지 않아요', text: 'AD · 앱에서는 이 자리에 배너 광고가 나와요' },
 };
 
 /** 모든 언어가 채워야 하는 모양 */

@@ -6,6 +6,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { content } from '@/content';
 import { Button, Card, Mascot, SegmentedControl, Text, color, space } from '@/design';
 import { LOCALE_OPTIONS, useI18n } from '@/i18n';
+import { RemoveAdsCard } from '@/features/purchases/RemoveAdsCard';
 import { describeBirth } from '@/features/onboarding/form';
 import { useProfile } from '@/features/profile/ProfileContext';
 
@@ -50,6 +51,10 @@ export default function Settings() {
           </Card>
         </Section>
       ) : null}
+
+      <Section title={t.purchase.title}>
+        <RemoveAdsCard />
+      </Section>
 
       {profile ? (
         <Section title={t.settings.data}>

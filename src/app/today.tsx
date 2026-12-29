@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Card, Mascot, Text, color, radius, space, themeColor } from '@/design';
 import { useI18n } from '@/i18n';
-import { AdBanner } from '@/features/ads/AdBanner';
+import { AdSlot } from '@/features/ads/AdSlot';
 import { moodForLuck } from '@/features/daily/format';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
 import { useAnalysis } from '@/features/result/useAnalysis';
@@ -74,7 +74,7 @@ export default function Today() {
         </Text>
       </Card>
 
-      <AdBanner />
+      <AdSlot />
 
       <Text variant="caption" color="textMuted" align="center">
         {t.today.footer}

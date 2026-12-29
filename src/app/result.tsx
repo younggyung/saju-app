@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { Badge, Button, Card, FlipInView, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
 import type { ThemeResult } from '@/engine';
 import { useI18n, type Messages } from '@/i18n';
-import { AdBanner } from '@/features/ads/AdBanner';
+import { AdSlot } from '@/features/ads/AdSlot';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
 import { useProfile } from '@/features/profile/ProfileContext';
 import { HiddenCard } from '@/features/result/HiddenCard';
@@ -142,7 +142,7 @@ export default function Result() {
         )}
       </View>
 
-      <AdBanner />
+      <AdSlot />
 
       <Button
         label={t.result.edit}

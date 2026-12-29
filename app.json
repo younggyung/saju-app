@@ -30,6 +30,8 @@
           "imageWidth": 76
         }
       ],
+      "expo-localization",
+      "./plugins/withSingleTopLaunch",
       "expo-sharing",
       [
         "react-native-google-mobile-ads",
