@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- 링크 미리보기 이미지(public/og.png) 원본. 1200x630 화면으로 열어 캡처한다. 글꼴: Pretendard -->
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box }
+  body { width: 1200px; height: 630px; background: #FBF7F0; color: #16131C; font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; position: relative; overflow: hidden }
+  .copy { position: absolute; left: 80px; top: 92px; width: 600px }
+  .copy img { width: 150px; display: block; margin-left: -14px }
+  h1 { font-size: 78px; line-height: 1.18; font-weight: 800; letter-spacing: -2px; margin-top: 18px }
+  p { font-size: 32px; font-weight: 600; color: #5B5566; margin-top: 24px }
+  .card { position: absolute; right: 64px; top: 55px; width: 520px; height: 520px; border-radius: 48px; background: #fff; box-shadow: 0 12px 40px rgba(22,19,28,.10) }
+  text { font: 700 27px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; text-anchor: middle; fill: #16131C }
+</style>
+<div class="copy">
+  <img src="../assets/mascot/happy.webp" alt="" />
+  <h1>내 사주를<br />육각형으로 보면?</h1>
+  <p>생년월일만 넣으면 끝, 가입 없이 무료</p>
+</div>
+<div class="card"><svg width="520" height="520" id="s"></svg></div>
+<script>
+  // 보기용 예시 값. 순서와 색은 앱과 같다
+  const axes = [['🧠 멘탈력', 86, '#7C83FD'], ['🤝 인복', 62, '#3FA77A'], ['💰 돈복', 94, '#E9A23B'], ['💘 연애력', 48, '#FF7A9A'], ['💼 일잘러력', 74, '#3A86FF'], ['🎉 인싸력', 36, '#FF8A3D']];
+  const R = 160, C = 260;
+  const p = (i, k) => { const a = -Math.PI / 2 + (Math.PI / 3) * i; return [C + Math.cos(a) * R * k, C + Math.sin(a) * R * k] };
+  const ring = (k) => axes.map((_, i) => p(i, k).join()).join(' ');
+  s.innerHTML =
+    [0.25, 0.5, 0.75, 1].map((k) => `<polygon points="${ring(k)}" fill="none" stroke="${k === 1 ? '#E7E3EC' : '#E9E1D4'}" stroke-width="2"/>`).join('') +
+    `<polygon points="${axes.map((a, i) => p(i, a[1] / 100).join()).join(' ')}" fill="#16131C" fill-opacity=".14" stroke="#16131C" stroke-width="4" stroke-linejoin="round"/>` +
+    axes.map((a, i) => { const [x, y] = p(i, a[1] / 100), [lx, ly] = p(i, 1.27); return `<circle cx="${x}" cy="${y}" r="10" fill="${a[2]}" stroke="#fff" stroke-width="4"/><text x="${lx}" y="${ly + 9}">${a[0]}</text>` }).join('');
+</script>

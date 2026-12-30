@@ -1,27 +1,24 @@
 import { Redirect, useRouter } from 'expo-router';
-import { useRef, useState, type ComponentRef } from 'react';
+import { useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { Badge, Button, Card, FlipInView, Text, color, space, themeColor, type Grade, type ThemeId } from '@/design';
 import type { ThemeResult } from '@/engine';
-import { useI18n, type Messages } from '@/i18n';
+import { useI18n } from '@/i18n';
 import { AdSlot } from '@/features/ads/AdSlot';
+import { useTrackView } from '@/features/analytics/useTrack';
+import { track } from '@/features/analytics/track';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
 import { useProfile } from '@/features/profile/ProfileContext';
 import { HiddenCard } from '@/features/result/HiddenCard';
 import { rankLabel } from '@/features/result/format';
 import { useAnalysis } from '@/features/result/useAnalysis';
 import { SHARE_CARD_PADDING, ShareCard } from '@/features/share/ShareCard';
-import { appUrl, shareResult, type ShareOutcome } from '@/features/share/shareResult';
-import { shareText } from '@/features/share/text';
+import { ShareActions } from '@/features/share/ShareActions';
+import type { StoryData } from '@/features/share/story';
 
 const MAX_WIDTH = 480;
 const PAD = space.xl;
-
-const SHARE_NOTICE: Partial<Record<ShareOutcome, keyof Messages['result'] & ('copied' | 'shareUnavailable')>> = {
-  copied: 'copied',
-  unavailable: 'shareUnavailable',
-};
 
 export default function Result() {
   const { t } = useI18n();
@@ -29,37 +26,34 @@ export default function Result() {
   const { width } = useWindowDimensions();
   const state = useAnalysis();
   const cardRef = useRef<ComponentRef<typeof View>>(null);
-  const [sharing, setSharing] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
   const { settings, setAdult } = useProfile();
   // 방금 뒤집은 경우에만 뒤집히는 애니메이션 (다시 들어올 땐 그냥 열린 채로)
   const [justRevealed, setJustRevealed] = useState(false);
   const today = useTodayFortune(state.status === 'ready' ? state.analysis.chart : null);
 
+  const analysis = state.status === 'ready' ? state.analysis : null;
+  useTrackView('result_view', analysis !== null);
+  // 공유 이미지를 다시 그리지 않게, 결과가 바뀔 때만 새로 만든다
+  const story = useMemo<StoryData | null>(
+    () =>
+      analysis && {
+        nickname: analysis.profile.nickname,
+        title: analysis.title.label,
+        top: analysis.title.top,
+        main: analysis.main,
+      },
+    [analysis],
+  );
+
   if (state.status === 'loading') return <View style={styles.screen} />;
   // 입력 정보가 없으면 온보딩으로
-  if (state.status === 'empty') return <Redirect href="/" />;
+  if (state.status === 'empty' || !story) return <Redirect href="/" />;
   const result = state.analysis;
-  const { profile, main } = result;
+  const { main } = result;
 
   const chartSize = Math.min(width, MAX_WIDTH) - PAD * 2 - SHARE_CARD_PADDING * 2;
 
   const openTheme = (id: string) => router.push({ pathname: '/theme/[id]', params: { id } });
-
-  const onShare = async () => {
-    setSharing(true);
-    setNotice(null);
-    try {
-      const text = shareText({ nickname: profile.nickname, title: result.title.label, top: result.title.top }, t, appUrl());
-      const outcome = await shareResult(cardRef, text, t.share.dialogTitle);
-      const key = SHARE_NOTICE[outcome];
-      setNotice(key ? t.result[key] : null);
-    } catch {
-      setNotice(t.result.shareFailed);
-    } finally {
-      setSharing(false);
-    }
-  };
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -69,19 +63,11 @@ export default function Result() {
       <View style={styles.shareBlock}>
         <ShareCard
           ref={cardRef}
-          nickname={profile.nickname}
-          title={result.title.label}
-          top={result.title.top}
-          main={main}
+          {...story}
           hourKnown={result.hourKnown}
           chartSize={chartSize}
         />
-        <Button label={t.result.share} onPress={onShare} loading={sharing} fullWidth />
-        {notice ? (
-          <Text variant="caption" color="textSecondary" align="center" accessibilityLiveRegion="polite">
-            {notice}
-          </Text>
-        ) : null}
+        <ShareActions cardRef={cardRef} data={story} />
       </View>
 
       {today ? (
@@ -135,6 +121,7 @@ export default function Result() {
         ) : (
           <HiddenCard
             onReveal={() => {
+              track('hidden_open');
               setJustRevealed(true);
               setAdult(true);
             }}

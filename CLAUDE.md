@@ -17,7 +17,7 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 - 출생 시각: 30분 보정(경도 127.5°) + 과거 서머타임, 23:30부터 다음 날. `pillars.ts` 한 곳에서 적용 (docs/decisions/0011)
 - 오늘의 운세: MVP 포함. 오늘 일진 천간이 내 일간에게 어떤 십신인지로 선택
 - 수익: 광고(AdMob 테스트 광고로 연동까지). 결제는 광고 제거 한 번 구매, RevenueCat 샌드박스로 구현까지. 웹은 결제 없는 데모 (docs/decisions/0013)
-- 출시: 보류. 웹 데모 + 시연 영상
+- 출시: 보류. 웹을 실제로 운영하며 유저 확보가 우선 (광고·결제는 그다음)
 
 ## 화면 (5개)
 온보딩(닉네임·생년월일·시간(모름 가능)·성별·양/음력) → 로딩 → 결과(육각형 + 칭호 + 보너스 카드, 공유) → 테마 상세 → 설정(내 정보·삭제)
@@ -31,6 +31,7 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 - `src/i18n/` — 화면 문구(`ko.ts` 원본, `en.ts`). 화면에 문구를 직접 쓰지 않고 `useI18n()`의 `t`로 읽는다. 운세 콘텐츠의 영어는 엑셀 `_en` 열 (docs/decisions/0012)
 - `src/engine/` — UI와 분리된 순수 TS. `analyze(birth, content, calibration, { adult })`, `todayFortune(chart, content.daily)`
   - pillars.ts(manseryeok 어댑터) → factors.ts(요소 21종) → score.ts(가중치·백분위·칭호) / daily.ts
+- `src/features/analytics/` — 익명 방문 통계(PostHog, 웹만). 이벤트는 `events.ts`에 적힌 것만. 닉네임·생년월일·결과는 넣지 않는다 (docs/decisions/0014)
 - 콘텐츠 반영: 엑셀 수정 → `npm run content:all` → 웹 재배포 (네이티브는 `eas update`)
 
 ## 작업 규칙
@@ -38,7 +39,7 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 - 1인 작업이라 브랜치·PR 없이 `main`에 바로 커밋·push한다 (CI는 push마다 돈다). "왜 이렇게 했는지"는 커밋 메시지 본문과 `docs/decisions/`에 남긴다 (포트폴리오 케이스 스터디 재료). 예외적으로 PR을 쓸 때는 squash merge
 - 의사결정은 `docs/decisions/` 에 짧게 기록 (예: 왜 Expo, 왜 백분위, 왜 엑셀 파이프라인)
 - 성능 작업은 전/후 수치를 `docs/perf.md` 에 기록
-- 웹 미지원 기능은 플랫폼 분기: 공유 카드 캡처(view-shot), AdMob → `*.web.tsx` 로 대체 구현
+- 웹 미지원 기능은 플랫폼 분기: 공유 카드 캡처(view-shot, 웹은 캔버스로 직접 그림), AdMob → `*.web.tsx` 로 대체 구현
 - 엔진 수정 시 `npm test` 통과 필수
 
 ## 로드맵

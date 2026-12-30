@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Badge, Button, Card, Mascot, Text, color, space, themeColor, type Grade, type MascotMood, type ThemeId } from '@/design';
 import { useI18n } from '@/i18n';
+import { track } from '@/features/analytics/track';
 import { rankLabel } from '@/features/result/format';
 import { useAnalysis } from '@/features/result/useAnalysis';
 import { themeReasons } from '@/features/theme/reasons';
@@ -15,6 +17,10 @@ export default function ThemeDetail() {
   const { t } = useI18n();
   const { id } = useLocalSearchParams<{ id: string }>();
   const state = useAnalysis();
+  const ready = state.status === 'ready';
+  useEffect(() => {
+    if (ready) track('theme_view', { theme: id });
+  }, [ready, id]);
 
   if (state.status === 'loading') return <View style={styles.screen} />;
   if (state.status === 'empty') return <Redirect href="/" />;

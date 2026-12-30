@@ -18,6 +18,7 @@ import {
   type OnboardingForm,
 } from '@/features/onboarding/form';
 import { useI18n, type Messages } from '@/i18n';
+import { track } from '@/features/analytics/track';
 import { useProfile } from '@/features/profile/ProfileContext';
 import { PRERENDER_ONBOARDING } from '@/features/profile/firstPaint';
 
@@ -65,6 +66,7 @@ function Onboarding({ initial, editing }: { initial: OnboardingForm; editing: bo
     const r = validate(form, t);
     if (!r.ok) return;
     setProfile(r.profile);
+    track('onboarding_submit');
     router.push('/loading');
   };
 

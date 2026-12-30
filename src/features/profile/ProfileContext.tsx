@@ -2,6 +2,7 @@ import { getLocales } from 'expo-localization';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { Profile } from '@/features/onboarding/form';
+import { forgetVisitor } from '@/features/analytics/track';
 import { DEFAULT_LOCALE, I18nProvider, localeFromTag, messages, type Locale } from '@/i18n';
 
 import { revealRoot, setDocumentLocale } from './firstPaint';
@@ -68,6 +69,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       reset: () => {
         setSaved(DEFAULT_SAVED);
         void clearSaved();
+        forgetVisitor();
       },
     };
   }, [saved, hydrated]);

@@ -6,6 +6,7 @@ import { useI18n } from '@/i18n';
 import { AdSlot } from '@/features/ads/AdSlot';
 import { moodForLuck } from '@/features/daily/format';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
+import { useTrackView } from '@/features/analytics/useTrack';
 import { useAnalysis } from '@/features/result/useAnalysis';
 
 const AREAS = [
@@ -20,6 +21,8 @@ export default function Today() {
   const router = useRouter();
   const state = useAnalysis();
   const fortune = useTodayFortune(state.status === 'ready' ? state.analysis.chart : null);
+
+  useTrackView('today_view', fortune !== null);
 
   if (state.status === 'loading') return <View style={styles.screen} />;
   if (state.status === 'empty' || !fortune) return <Redirect href="/" />;

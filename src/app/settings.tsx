@@ -6,6 +6,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { content } from '@/content';
 import { Button, Card, Mascot, SegmentedControl, Text, color, space } from '@/design';
 import { LOCALE_OPTIONS, useI18n } from '@/i18n';
+import { analyticsEnabled } from '@/features/analytics/track';
 import { RemoveAdsCard } from '@/features/purchases/RemoveAdsCard';
 import { describeBirth } from '@/features/onboarding/form';
 import { useProfile } from '@/features/profile/ProfileContext';
@@ -60,6 +61,11 @@ export default function Settings() {
         <Section title={t.settings.data}>
           <Card variant="outlined" padding="lg" style={styles.gap}>
             <Text color="textSecondary">{t.settings.dataNote}</Text>
+            {analyticsEnabled ? (
+              <Text variant="caption" color="textMuted">
+                {t.settings.statsNote}
+              </Text>
+            ) : null}
             {confirmReset ? (
               <Card variant="muted" padding="md" style={styles.gap}>
                 <Text variant="bodyStrong">{t.settings.resetConfirm}</Text>

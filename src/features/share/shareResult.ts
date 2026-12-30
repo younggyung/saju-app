@@ -13,7 +13,7 @@ export function appUrl(): string | undefined {
 
 /**
  * 네이티브: 결과 카드를 PNG로 캡처해 OS 공유 시트로 보낸다.
- * 공유 시트를 못 쓰는 환경이면 텍스트 공유로 대체. 웹 구현은 shareResult.web.ts
+ * 공유 시트를 못 쓰는 환경이면 텍스트 공유로 대체. 웹 구현은 webShare.ts
  */
 export async function shareResult(target: RefObject<ComponentRef<typeof View> | null>, text: string, dialogTitle: string): Promise<ShareOutcome> {
   if (target.current && (await Sharing.isAvailableAsync())) {
