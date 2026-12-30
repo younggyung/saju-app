@@ -28,3 +28,9 @@
 - 렌더 시간: 노트북 CPU(i7-1165G7, Cycles 96샘플)로 4장 약 1분
 - 생성 이미지는 커밋한다. 앱 빌드에 Blender가 필요 없도록
 - 표정을 추가하려면 `MOODS`와 `build_mood`에 한 분기를 넣고 `npm run mascot` → `types.ts`의 `MASCOT_MOODS`에 추가
+
+## 2026-12-31 조명 수정
+
+왼쪽 뒤 조명이 몸 가장자리에 하얗게 비쳐서, 밝은 배경에서는 몸이 파인 것처럼 보였다. 광택은 오른쪽 위 하나(`Gloss`)로 줄이고, 나머지 조명은 밝기만 주고 비치지 않게 했다(`visible_glossy = False`).
+
+Blender를 설치하지 않아도 Python 3.13에서 `pip install bpy` 후 `python scripts/mascot/render.py`로 렌더할 수 있다. 마스코트를 바꾸면 `public/og.png`도 같이 바꿔야 한다.

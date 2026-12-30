@@ -12,8 +12,8 @@ import math
 import os
 import sys
 
+import bpy  # pip으로 받은 bpy는 bmesh보다 먼저 불러와야 한다
 import bmesh
-import bpy
 from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -133,10 +133,18 @@ def add_area_light(scene, name, location, energy, size, color="#FFFFFF"):
 
 
 def add_lights(scene):
-    add_area_light(scene, "Key", (-3.5, -5, 4.5), 650, 2.5)         # 왼쪽 위 앞: 메인 광, 또렷한 반사
-    add_area_light(scene, "Fill", (4, -4, 0.5), 250, 5, "#FFE9E4")  # 오른쪽: 따뜻한 보조광
-    add_area_light(scene, "Rim", (2.5, 4, 3), 700, 3)               # 뒤: 검은 몸 윤곽을 살리는 테두리광
-    add_area_light(scene, "Rim2", (-3, 3.5, -0.5), 300, 3)
+    """
+    광택은 오른쪽 위 하나만(Gloss). 나머지 조명은 밝기만 주고 몸에 비치지 않는다.
+    가장자리에 비친 흰빛은 밝은 배경에 묻혀 몸이 파인 것처럼 보인다.
+    """
+    soft = [
+        add_area_light(scene, "Key", (-3.5, -5, 4.5), 650, 2.5),         # 왼쪽 위 앞: 메인 광
+        add_area_light(scene, "Fill", (4, -4, 0.5), 250, 5, "#FFE9E4"),  # 오른쪽: 따뜻한 보조광
+        add_area_light(scene, "Rim", (2.5, 4, 3), 700, 3),               # 뒤: 윤곽을 살리는 테두리광
+    ]
+    for light in soft:
+        light.visible_glossy = False
+    add_area_light(scene, "Gloss", (3.6, -4, 6), 300, 2.3)
 
 
 # ---------- 몸 ----------
