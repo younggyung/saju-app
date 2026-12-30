@@ -51,6 +51,9 @@ export const themeColor = {
   yeokma: '#2BB3C0',
 } as const satisfies Record<string, string>;
 
+/** 친구와 비교하기 그래프: 나 / 친구. 겹쳐도 구분되게 색상 차이를 크게 둔다 */
+export const matchColor = { me: '#3A86FF', friend: '#F0527A' } as const;
+
 export type ThemeId = keyof typeof themeColor;
 
 /** 등급 배지 색: 배경(soft) + 글자(strong). 글자색은 soft 배경 위 4.5:1 이상 */

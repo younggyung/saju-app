@@ -68,6 +68,7 @@ describe('엑셀 콘텐츠의 언어', () => {
       expect(t.name).not.toMatch(HANGUL);
       for (const g of t.grades) expect(`${g.title}${g.oneliner}${g.description}`).not.toMatch(HANGUL);
     }
+    for (const m of contentByLocale.en.match) expect(Object.entries(m).filter(([k]) => !k.endsWith('_en')).map(([, v]) => v).join('')).not.toMatch(HANGUL);
     for (const d of daily) expect(`${d.keyword}${d.total}${d.money}${d.love}${d.work}`).not.toMatch(HANGUL);
   });
 

@@ -8,6 +8,7 @@ export { toChart } from "./pillars";
 export { extractFactors } from "./factors";
 export * from "./score";
 export * from "./daily";
+export * from "./match";
 
 /** 앱에서 부르는 진입점: 출생 정보 → 테마 결과 + 메인 칭호 */
 export function analyze(

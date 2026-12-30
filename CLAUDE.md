@@ -8,7 +8,7 @@ React Native 채용 공고를 겨냥한 **포트폴리오용** 앱. 스토어 �
 Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-native-svg(육각형), Reanimated(애니메이션), Vitest(엔진 테스트), ESLint, GitHub Actions CI.
 
 ## 확정된 기획
-- 타깃: 2030 사주 입문자. 본인 사주만 다룬다 (궁합·매칭 없음)
+- 타깃: 2030 사주 입문자. 본인 사주가 중심. 친구와는 육각형을 겹쳐 비교만 한다 (연애 궁합 점수·매칭 없음, docs/decisions/0015)
 - 메인: 테마 6축 **육각형 그래프** — 멘탈력·인복·돈복·연애력·일잘러력·인싸력
 - 보너스 카드: 변태력(19금, 성적 뉘앙스 드립 톤 유지, `adult` 플래그. 결과 화면에 덮인 "히든 카드"로 두고 성인 확인 후 뒤집어 공개), 역마력
 - 점수: 테마별 원점수 → **전체 생일 시뮬레이션 기준 백분위** → 등급(S~D). 칭호는 **내 6축 중 상위 2개**의 칭호 조합
@@ -22,9 +22,10 @@ Expo (최신 SDK, New Architecture), TypeScript strict, Expo Router, react-nativ
 ## 화면 (5개)
 온보딩(닉네임·생년월일·시간(모름 가능)·성별·양/음력) → 로딩 → 결과(육각형 + 칭호 + 보너스 카드, 공유) → 테마 상세 → 설정(내 정보·삭제)
 + 오늘의 운세 (탭 또는 결과 화면 진입점)
++ 친구와 비교하기 `/match` (비교 링크로 주고받음. 서버 없음)
 
 ## 구조
-- `content/saju-content.xlsx` — 콘텐츠 원본. **사용자가 직접 수정**한다. 시트: themes, grades, daily, weights, factors
+- `content/saju-content.xlsx` — 콘텐츠 원본. **사용자가 직접 수정**한다. 시트: themes, grades, daily, match, weights, factors
 - `scripts/build-content.mjs` — xlsx → `src/content/content.json` + 검증 (`npm run content`)
 - `scripts/calibrate.ts` — 53만 건 시뮬레이션 → `src/content/calibration.json` (`npm run calibrate`, 가중치 수정 시 필수)
 - `src/content/index.ts` — 앱은 콘텐츠를 여기서만 import. 화면에서는 `contentByLocale[locale]`

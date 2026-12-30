@@ -9,6 +9,7 @@ import { AdSlot } from '@/features/ads/AdSlot';
 import { useTrackView } from '@/features/analytics/useTrack';
 import { track } from '@/features/analytics/track';
 import { useTodayFortune } from '@/features/daily/useTodayFortune';
+import { canInvite } from '@/features/match/sendInvite';
 import { useProfile } from '@/features/profile/ProfileContext';
 import { HiddenCard } from '@/features/result/HiddenCard';
 import { rankLabel } from '@/features/result/format';
@@ -69,6 +70,25 @@ export default function Result() {
         />
         <ShareActions cardRef={cardRef} data={story} />
       </View>
+
+      {canInvite ? (
+        <Card
+          variant="outlined"
+          padding="lg"
+          style={styles.row}
+          onPress={() => router.push('/match')}
+          accessibilityLabel={`${t.match.entry}. ${t.match.entryNote}`}
+        >
+          <Text variant="heading">👯</Text>
+          <View style={styles.rowBody}>
+            <Text variant="bodyStrong">{t.match.entry}</Text>
+            <Text variant="caption" color="textSecondary">
+              {t.match.entryNote}
+            </Text>
+          </View>
+          <Text color="textMuted" style={styles.chevron}>›</Text>
+        </Card>
+      ) : null}
 
       {today ? (
         <Card

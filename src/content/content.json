@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29T07:04:36.915Z",
+  "version": "2026-12-30T04:54:49.673Z",
   "themes": [
     {
       "theme_id": "mental",
@@ -723,6 +723,98 @@
       "money_en": "A gift or a helping hand may come in.",
       "love_en": "A warm message might be on its way.",
       "work_en": "A good day to learn and study."
+    }
+  ],
+  "match": [
+    {
+      "theme_id": "mental",
+      "trait_high": "둘 다 웬만한 일에는 흔들리지 않아요. 한 명이 \"괜찮아\"라고 하면 진짜 괜찮은 거예요.",
+      "trait_low": "둘 다 마음이 말랑해서 작은 말도 오래 남아요. 서로 눈치를 보다가 둘 다 지칠 수 있어요.",
+      "trait_gap": "같은 일을 겪어도 {high}님은 금방 털고, {low}님은 집에 가서도 곱씹어요. 틀린 게 아니라 속도가 달라요.",
+      "synergy_high": "위기가 와도 \"일단 밥부터 먹자\"가 되는 조합이에요. 큰일일수록 둘이 같이 있으면 든든해요.",
+      "synergy_low": "서로의 힘듦을 설명 없이 알아채요. 해결은 못 해도 같이 이불 덮고 있어 줄 수 있는 사이예요.",
+      "synergy_gap": "{low}님이 흔들릴 때 {high}님이 닻이 돼 줘요. 대신 {low}님은 {high}님이 놓친 감정을 먼저 알아봐요.",
+      "trait_high_en": "Neither of you rattles easily. When one says \"it's fine,\" it really is fine.",
+      "trait_low_en": "You're both soft-hearted, and small comments stick. Reading each other too carefully can wear you both out.",
+      "trait_gap_en": "After the same bad day, {high} shakes it off while {low} replays it at home. Nobody's wrong. You just run at different speeds.",
+      "synergy_high_en": "Even in a crisis, your first move is \"let's eat first.\" The bigger the problem, the better you are together.",
+      "synergy_low_en": "You notice each other's rough days without a word. You may not fix it, but you'll share the blanket.",
+      "synergy_gap_en": "When {low} wobbles, {high} is the anchor. In return, {low} spots the feelings {high} misses."
+    },
+    {
+      "theme_id": "inbok",
+      "trait_high": "둘 다 주변에 도와주는 사람이 많아요. 둘의 지인을 합치면 웬만한 일은 전화 한 통으로 끝나요.",
+      "trait_low": "둘 다 남에게 기대기보다 혼자 해내는 편이에요. 도와달라는 말을 서로에게도 아낄 수 있어요.",
+      "trait_gap": "{high}님은 사람 덕을 자주 보고, {low}님은 스스로 길을 내요. 부탁을 대하는 태도부터 달라요.",
+      "synergy_high": "좋은 사람이 좋은 사람을 데려와요. 둘이 모임을 만들면 어느새 판이 커져 있을 거예요.",
+      "synergy_low": "남들은 몰라도 서로의 고생은 알아줘요. 귀인을 기다리지 말고 서로의 귀인이 되어 주세요.",
+      "synergy_gap": "{high}님이 사람을 연결하고 {low}님이 끝까지 책임져요. 같이 일을 벌이면 역할이 저절로 나뉘어요.",
+      "trait_high_en": "Helpful people surround you both. Put your contacts together and most problems end with one phone call.",
+      "trait_low_en": "You both handle things alone. You might even hesitate to ask each other for help.",
+      "trait_gap_en": "{high} gets by with a little help from friends, while {low} clears the path alone. You even ask for favors differently.",
+      "synergy_high_en": "Good people bring good people. Start a small meetup together and watch it grow.",
+      "synergy_low_en": "Others may miss it, but you see how hard the other works. Don't wait for a lucky star. Be each other's.",
+      "synergy_gap_en": "{high} connects the people and {low} sees it through. Start something together and the roles sort themselves out."
+    },
+    {
+      "theme_id": "money",
+      "trait_high": "둘 다 돈 냄새를 잘 맡아요. 만나면 어느 순간 재테크 얘기를 하고 있을 확률이 높아요.",
+      "trait_low": "둘 다 통장이 스쳐 가는 정거장이에요. 같이 있으면 \"이건 사야 해\"가 두 배로 커져요.",
+      "trait_gap": "{high}님은 가격표를 먼저 보고, {low}님은 마음을 먼저 봐요. 같이 쇼핑하면 서로가 신기해요.",
+      "synergy_high": "같이 돈을 모으면 속도가 붙어요. 여행 적금 하나 만들면 진짜로 떠나게 될 조합이에요.",
+      "synergy_low": "적은 돈으로도 재밌게 노는 법을 알아요. 편의점 앞에서도 추억을 만드는 사이예요.",
+      "synergy_gap": "{high}님이 지갑을 지키고 {low}님이 쓰는 재미를 알려줘요. 총무는 꼭 {high}님이 맡으세요.",
+      "trait_high_en": "You can both smell a good deal. Somehow every hangout turns into money talk.",
+      "trait_low_en": "For both of you, a bank account is just a bus stop. Together, \"we need this\" gets twice as loud.",
+      "trait_gap_en": "{high} checks the price tag first, {low} checks the heart first. Shopping together is a culture shock.",
+      "synergy_high_en": "Saving together speeds things up. Open a travel fund and you'll actually take the trip.",
+      "synergy_low_en": "You know how to have fun on a tiny budget. Even a convenience store snack becomes a memory.",
+      "synergy_gap_en": "{high} guards the wallet and {low} teaches the joy of spending. Let {high} hold the group money."
+    },
+    {
+      "theme_id": "love",
+      "trait_high": "둘 다 매력을 숨기지 못해요. 같이 다니면 시선이 두 배, 연애 상담은 끝이 없어요.",
+      "trait_low": "둘 다 마음을 표현하는 데 시간이 걸려요. 서로 좋아하면서도 티를 안 내서 오해가 생기기 쉬워요.",
+      "trait_gap": "{high}님은 표현이 먼저 나오고, {low}님은 생각이 먼저 나와요. 답장 속도만 봐도 티가 나요.",
+      "synergy_high": "설렘을 만드는 재주가 겹쳐요. 기념일이나 깜짝 이벤트를 같이 꾸미면 실패가 없어요.",
+      "synergy_low": "말없이 있어도 어색하지 않아요. 천천히 가까워지는 만큼 오래 가는 조합이에요.",
+      "synergy_gap": "{high}님이 분위기를 열고 {low}님이 진심을 채워요. {low}님의 한마디가 더 크게 울리는 이유예요.",
+      "trait_high_en": "Neither of you can hide the charm. Twice the attention, and endless dating advice sessions.",
+      "trait_low_en": "You both take time to show how you feel. Liking each other quietly can cause mix-ups.",
+      "trait_gap_en": "{high} says it first, {low} thinks it first. You can tell just from the reply speed.",
+      "synergy_high_en": "You both know how to make a moment special. Plan a surprise together and it can't fail.",
+      "synergy_low_en": "Silence isn't awkward for you two. You get close slowly, and it lasts.",
+      "synergy_gap_en": "{high} sets the mood and {low} brings the sincerity. That's why one line from {low} lands so hard."
+    },
+    {
+      "theme_id": "work",
+      "trait_high": "둘 다 일을 시작하면 끝을 봐요. 같이 있으면 쉬는 날에도 계획표가 생겨요.",
+      "trait_low": "둘 다 마감이 와야 엔진이 켜져요. \"내일 하자\"에 너무 쉽게 합의하는 편이에요.",
+      "trait_gap": "{high}님은 계획부터 세우고, {low}님은 일단 느낌부터 와야 해요. 약속 시간을 대하는 자세도 달라요.",
+      "synergy_high": "둘이 뭉치면 회의가 짧고 결과가 빨라요. 사이드 프로젝트를 한다면 이 조합이에요.",
+      "synergy_low": "쉬는 데 죄책감이 없어요. 번아웃이 온 날 가장 먼저 불러야 할 사람이 서로예요.",
+      "synergy_gap": "{high}님이 끌고 {low}님이 숨 쉴 틈을 만들어요. 혼자일 때보다 오래, 덜 지치고 갈 수 있어요.",
+      "trait_high_en": "Once you start, you both finish. Even days off come with a schedule.",
+      "trait_low_en": "Your engines only start at the deadline. You agree on \"let's do it tomorrow\" far too easily.",
+      "trait_gap_en": "{high} starts with a plan, {low} waits for the right feeling. You don't even see meeting times the same way.",
+      "synergy_high_en": "Short meetings, fast results. If you ever start a side project, this is the team.",
+      "synergy_low_en": "You can rest without guilt. On a burnout day, call each other first.",
+      "synergy_gap_en": "{high} pulls ahead and {low} makes room to breathe. Together you go further and tire less."
+    },
+    {
+      "theme_id": "insa",
+      "trait_high": "둘 다 사람 많은 곳에서 충전돼요. 둘만 만나기로 했는데 어느새 여섯 명이 돼 있어요.",
+      "trait_low": "둘 다 약속이 취소되면 살짝 기뻐요. 만나자는 말만 석 달째일 수 있어요.",
+      "trait_gap": "{high}님은 나가야 충전되고, {low}님은 들어가야 충전돼요. 헤어지고 싶은 시간이 서로 달라요.",
+      "synergy_high": "어색한 자리도 둘이 가면 파티가 돼요. 새로운 모임에 같이 나가면 금방 중심이 돼요.",
+      "synergy_low": "조용한 카페 구석 자리면 충분해요. 말이 없어도 편한 사람을 만난 거예요.",
+      "synergy_gap": "{high}님이 {low}님을 밖으로 꺼내고, {low}님이 {high}님을 쉬게 해요. 서로에게 없는 스위치를 갖고 있어요.",
+      "trait_high_en": "Crowds charge you both. You planned to meet as two, and somehow there are six of you.",
+      "trait_low_en": "You're both a little happy when plans get cancelled. \"Let's meet soon\" may be three months old.",
+      "trait_gap_en": "{high} recharges by going out, {low} by going home. You never want to leave at the same time.",
+      "synergy_high_en": "Even an awkward event becomes a party with you two. Join something new and you'll soon be at the center.",
+      "synergy_low_en": "A quiet corner in a cafe is plenty. You've found someone you can be silent with.",
+      "synergy_gap_en": "{high} gets {low} out of the house, and {low} gets {high} to rest. You each hold the switch the other lacks."
     }
   ],
   "factors": [

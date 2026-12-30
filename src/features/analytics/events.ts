@@ -13,6 +13,12 @@ export type Events = {
   theme_view: { theme: string };
   today_view: undefined;
   hidden_open: undefined;
+  /** 비교 링크를 보냄 */
+  match_invite: { outcome: string };
+  /** 받은 비교 링크를 엶. has_profile: 이미 내 사주를 본 사람 */
+  match_open: { has_profile: boolean };
+  /** 겹친 그래프까지 봄 */
+  match_view: undefined;
 };
 
 export type EventName = keyof Events;

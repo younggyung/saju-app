@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { FillView, Mascot, Text, color, radius, space, useReducedMotion } from '@/design';
 import { useI18n } from '@/i18n';
+import { getPendingFriend, setPendingFriend } from '@/features/match/pendingFriend';
 import { useProfile } from '@/features/profile/ProfileContext';
 
 /**
@@ -26,7 +27,14 @@ export default function Loading() {
   useEffect(() => {
     if (!profile) return;
     const stepTimer = setInterval(() => setStep((s) => Math.min(s + 1, stepCount - 1)), duration / stepCount);
-    const done = setTimeout(() => router.replace('/result'), duration);
+    const done = setTimeout(() => {
+      // 비교 링크를 받고 온 사람은 결과 대신 비교 화면으로
+      const friend = getPendingFriend();
+      setPendingFriend(null);
+      // params의 '#'은 라우터가 '#='로 잘못 적어서 주소 문자열로 넘긴다
+      if (friend) router.replace(`/match#${friend}`);
+      else router.replace('/result');
+    }, duration);
     return () => {
       clearInterval(stepTimer);
       clearTimeout(done);

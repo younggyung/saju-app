@@ -27,6 +27,9 @@ export interface ThemeResult {
 
 export const DISPLAY_FLOOR = 20;
 
+/** 백분위 → 그래프 값 (바닥값 적용) */
+export const toDisplay = (percentile: number) => DISPLAY_FLOOR + (percentile * (100 - DISPLAY_FLOOR)) / 100;
+
 export const rawScore = (f: Factors, weights: Record<string, number>) =>
   Object.entries(weights).reduce((sum, [k, w]) => sum + (f[k as keyof Factors] ?? 0) * w, 0);
 
@@ -51,7 +54,7 @@ export function scoreThemes(f: Factors, themes: ThemeContent[], cal: Calibration
     const grade = theme.grades.find((g) => percentile >= g.min_score && percentile <= g.max_score)!;
     return {
       theme, raw, percentile, grade,
-      display: DISPLAY_FLOOR + (percentile * (100 - DISPLAY_FLOOR)) / 100,
+      display: toDisplay(percentile),
     };
   });
 }

@@ -42,6 +42,16 @@ const Daily = z.object({
   total: z.string().min(1), money: z.string().min(1), love: z.string().min(1), work: z.string().min(1),
   keyword_en: en, total_en: en, money_en: en, love_en: en, work_en: en,
 });
+// gap 문구는 누가 높은지 이름이 들어가야 뜻이 통한다
+const named = (s) => s.includes("{high}") && s.includes("{low}");
+const gap = z.string().refine(named, "{high}와 {low}를 모두 넣어 주세요");
+const gapEn = en.refine((s) => s === null || named(s), "{high}와 {low}를 모두 넣어 주세요");
+const text = z.string().min(1);
+const Match = z.object({
+  theme_id: z.string(),
+  trait_high: text, trait_low: text, trait_gap: gap, synergy_high: text, synergy_low: text, synergy_gap: gap,
+  trait_high_en: en, trait_low_en: en, trait_gap_en: gapEn, synergy_high_en: en, synergy_low_en: en, synergy_gap_en: gapEn,
+});
 const Weight = z.object({ theme_id: z.string(), factor_key: z.string(), weight: z.number(), memo: z.string().nullable() });
 
 const parse = (sheet, schema) =>
@@ -57,6 +67,7 @@ const grades = parse("grades", Grade);
 const factors = parse("factors", Factor);
 const weights = parse("weights", Weight);
 const daily = parse("daily", Daily);
+const match = parse("match", Match);
 
 // --- 교차 검증 ---
 const themeIds = new Set();
@@ -88,10 +99,17 @@ const dailyGods = new Set(daily.map((d) => d.ten_god));
 TEN_GODS.forEach((g) => { if (!dailyGods.has(g)) err("daily", "-", `십신 "${g}" 행이 없어요`); });
 if (daily.length !== TEN_GODS.length) err("daily", "-", `십신 10개가 한 번씩만 있어야 해요 (현재 ${daily.length}행)`);
 
+const mainIds = themes.filter((t) => t.enabled && t.group === "main").map((t) => t.theme_id);
+mainIds.forEach((id) => {
+  const n = match.filter((m) => m.theme_id === id).length;
+  if (n !== 1) err("match", "-", `${id}: 한 행씩 있어야 해요 (현재 ${n}행)`);
+});
+match.forEach((m) => { if (!mainIds.includes(m.theme_id)) err("match", "-", `main 테마가 아니에요: ${m.theme_id}`); });
+
 if (errors.length) { console.error(`❌ 검증 실패 ${errors.length}건\n` + errors.join("\n")); process.exit(1); }
 
 // 빠진 영어 문구는 실패가 아니라 경고
-const missing = [["themes", themes, "theme_id"], ["grades", grades, "theme_id"], ["daily", daily, "ten_god"]].flatMap(([sheet, list, id]) =>
+const missing = [["themes", themes, "theme_id"], ["grades", grades, "theme_id"], ["daily", daily, "ten_god"], ["match", match, "theme_id"]].flatMap(([sheet, list, id]) =>
   list.flatMap((r) => Object.keys(r).filter((k) => k.endsWith("_en") && !r[k]).map((k) => `[${sheet}] ${r[id]}${r.grade ? ` ${r.grade}` : ""}: ${k}`)),
 );
 if (missing.length) console.warn(`⚠️ 영어 문구가 비어 있어 한국어로 나와요 (${missing.length}개)\n` + missing.join("\n"));
@@ -107,6 +125,7 @@ const content = {
     weights: Object.fromEntries(weights.filter((w) => w.theme_id === t.theme_id).map((w) => [w.factor_key, w.weight])),
   })),
   daily,
+  match,
   factors: factors.map((f) => f.factor_key),
 };
 fs.mkdirSync(path.dirname(out), { recursive: true });

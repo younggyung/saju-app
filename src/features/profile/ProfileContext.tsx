@@ -1,5 +1,5 @@
 import { getLocales } from 'expo-localization';
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { Profile } from '@/features/onboarding/form';
 import { forgetVisitor } from '@/features/analytics/track';
@@ -47,8 +47,9 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // layout effect: 방문 통계(자식의 effect)가 언어를 읽기 전에 문서 언어를 바꿔 둔다.
   // 읽은 결과로 화면이 정해진 뒤에 연다 (웹에서 재방문자의 온보딩, 영어 사용자의 한국어 화면이 비치지 않게)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!hydrated) return;
     setDocumentLocale(locale, messages[locale].meta.title);
     revealRoot();
