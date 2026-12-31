@@ -145,52 +145,64 @@ def add_lights(scene):
     for light in soft:
         light.visible_glossy = False
     # 사각형 조명은 네모난 창문처럼 비쳐서, 길쭉한 타원으로 물방울 곡선을 따라가게 한다
-    gloss = add_area_light(scene, "Gloss", (4, -3.6, 6.8), 320, 1.8)
+    gloss = add_area_light(scene, "Gloss", (4.7, -3.2, 7.4), 320, 1.8)
     gloss.data.shape = "ELLIPSE"
-    gloss.data.size_y = 4
+    gloss.data.size_y = 5
 
 
 # ---------- 몸 ----------
 
-def build_body(base_col, ink):
-    mesh = bpy.data.meshes.new("Body")
+def lathe(name, col, mat, profile, bend=0.0, bend_from=0.8, segments=96):
+    """옆모습(반지름, 높이)을 한 바퀴 돌려 만든 몸. 위쪽은 bend만큼 오른쪽으로 휜다"""
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=48, radius=1.0)
-    for v in bm.verts:
-        x, y, z = v.co
-        if z > 0:
-            t = z
-            s = 1 - 0.42 * t ** 2.2  # 위쪽만 살짝 모아서 통통한 물방울
-            x, y, z = x * s, y * s, z * (1 + 0.3 * t ** 2)
+    rings = []
+    top = profile[-1][1]
+    for r, z in profile:
+        t = max(0.0, (z - bend_from) / (top - bend_from))
+        dx = bend * t * t
+        if r < 1e-6:
+            rings.append([bm.verts.new((dx, 0, z))])
         else:
-            z = z * 0.85  # 바닥은 살짝 눌린 말랑한 느낌
-        v.co = (x * 1.06, y * 0.9, z)
+            rings.append([bm.verts.new((dx + r * math.cos(2 * math.pi * i / segments), 0.85 * r * math.sin(2 * math.pi * i / segments), z)) for i in range(segments)])
+    for lo, hi in zip(rings, rings[1:]):
+        for i in range(segments):
+            j = (i + 1) % segments
+            quad = [lo[i % len(lo)], lo[j % len(lo)], hi[j % len(hi)], hi[i % len(hi)]]
+            face = list(dict.fromkeys(quad))
+            bm.faces.new(face)
+    mesh = bpy.data.meshes.new(name)
+    bm.normal_update()
     bm.to_mesh(mesh)
     bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    col.objects.link(obj)
+    smooth(obj)
+    obj.data.materials.append(mat)
+    return obj
 
-    body = bpy.data.objects.new("Body", mesh)
-    base_col.objects.link(body)
-    smooth(body)
-    body.data.materials.append(ink)
 
-    # 붓끝 삐침: 꼭대기에서 위로 솟다가 오른쪽으로 말리는 곡선, 끝으로 갈수록 가늘게
-    curve = bpy.data.curves.new("Tip", "CURVE")
-    curve.dimensions = "3D"
-    curve.bevel_depth = 0.2
-    curve.bevel_resolution = 8
-    curve.use_fill_caps = True
-    spline = curve.splines.new("BEZIER")
-    # 몸 안쪽(z=1.05)에서 시작해 이음새 없이 솟았다가, 끝이 오른쪽으로 살짝 말리며 가늘어진다
-    pts = [((0, 0, 1.05), 1.0), ((0, 0, 1.38), 0.62), ((0.1, 0, 1.6), 0.32), ((0.3, 0, 1.66), 0.12)]
-    spline.bezier_points.add(len(pts) - 1)
-    for bp, (co, r) in zip(spline.bezier_points, pts):
-        bp.co = co
-        bp.radius = r
-        bp.handle_left_type = bp.handle_right_type = "AUTO"
-    tip = bpy.data.objects.new("Tip", curve)
-    base_col.objects.link(tip)
-    tip.data.materials.append(ink)
-    return body
+def drop_profile(width, bottom, ctrl, top, tip, n=64):
+    """바닥은 눌린 반원, 위는 베지어로 모이는 물방울 옆모습. tip = 끝의 둥근 정도"""
+    pts = [(width * math.sin(math.pi / 2 * i / n), -bottom * math.cos(math.pi / 2 * i / n)) for i in range(n)]
+    (r1, z1), (r2, z2) = ctrl
+    for i in range(n):
+        t = i / n
+        u = 1 - t
+        r = u**3 * width + 3 * u * u * t * r1 + 3 * u * t * t * r2 + t**3 * tip
+        z = 3 * u * u * t * z1 + 3 * u * t * t * z2 + t**3 * top
+        pts.append((r, z))
+    for i in range(13):
+        a = math.pi / 2 * i / 12
+        pts.append((tip * math.cos(a), top + tip * math.sin(a)))
+    pts[-1] = (0.0, pts[-1][1])
+    pts[0] = (0.0, pts[0][1])
+    return pts
+
+
+def build_body(base_col, ink):
+    # 꼭지를 따로 붙이면 음표처럼 보여서, 몸에서 그대로 흘러나와 오른쪽으로 휘는 한 덩어리로 만든다
+    profile = drop_profile(1.06, 0.85, ((1.06, 0.64), (0.18, 0.78)), 1.63, 0.03)
+    return lathe("Body", base_col, ink, profile, bend=0.26)
 
 
 def on_surface(body, x, z, offset=0.0):
