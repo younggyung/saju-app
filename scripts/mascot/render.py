@@ -144,7 +144,10 @@ def add_lights(scene):
     ]
     for light in soft:
         light.visible_glossy = False
-    add_area_light(scene, "Gloss", (3.6, -4, 6), 300, 2.3)
+    # 사각형 조명은 네모난 창문처럼 비쳐서, 길쭉한 타원으로 물방울 곡선을 따라가게 한다
+    gloss = add_area_light(scene, "Gloss", (4, -3.6, 6.8), 320, 1.8)
+    gloss.data.shape = "ELLIPSE"
+    gloss.data.size_y = 4
 
 
 # ---------- 몸 ----------
