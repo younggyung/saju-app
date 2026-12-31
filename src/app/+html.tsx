@@ -9,7 +9,7 @@ const DESCRIPTION =
   '생년월일을 입력하면 멘탈력·인복·돈복·연애력·일잘러력·인싸력을 육각형 그래프로 보여드려요. 전체 생일 53만 건 기준 상위 몇 %인지 확인해 보세요.';
 
 /** 카톡·인스타 등은 미리보기 이미지 주소를 전체 경로로만 읽는다. 도메인을 바꾸면 이 값도 바꾼다 */
-const SITE = process.env.EXPO_PUBLIC_SITE_URL || 'https://saju-app-rust.vercel.app';
+const SITE = process.env.EXPO_PUBLIC_SITE_URL || 'https://saju6.vercel.app';
 const OG_IMAGE = `${SITE}/og.png`;
 
 const css = `
